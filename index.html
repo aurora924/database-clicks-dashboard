@@ -80,6 +80,11 @@ aside{background:var(--panel);border:1px solid var(--line);border-radius:14px;bo
 .bind-members label{display:flex;gap:8px;align-items:flex-start;padding:7px 10px;min-height:36px;cursor:pointer;font-size:13px}
 .bind-members label+label{border-top:1px solid var(--line)}
 .bind-actions{display:flex;gap:8px;flex-wrap:wrap}
+.bind-form-hint{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.55}
+.bind-pick-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.bind-section{padding:7px 10px 3px;font-size:12.5px;font-weight:700;color:var(--bind)}
+.binding-on{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:650;
+  color:var(--bind);cursor:pointer;min-height:32px}
 .binding-card{margin-top:10px;border:1px solid var(--bind);border-radius:12px;padding:10px 12px;background:var(--panel)}
 .binding-card .b-head{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .binding-card .b-head .btn{margin-left:auto}
@@ -289,7 +294,7 @@ td summary{cursor:pointer;color:var(--bind);min-height:28px;display:flex;align-i
         <span class="info-icon" tabindex="0" role="button" aria-label="上传格式说明" data-pop-title="上传更新数据" data-pop-body="支持两种同格式文件：
 1) Excel 工作簿（database_clicks.xlsx 形式）：含 monthly_ 开头或 all year-database-stats 的 sheet，列为 ID/Name/Type/URL/12 个月/Total；
 2) 单年 CSV（lg_stats_assets_monthly 形式）：列为 ID/Name/Type/URL / Filename/YYYY-MM…/Total。
-解析后先预览确认年份再应用；按 ID 与现有单位匹配（名称兜底），合并组按既有成员规则重新汇总，Emerald 预先绑定按 ID/名称匹配同步重算（电子系列丛书是否加入保持当前选择），新数据库按名称关键词归类（无法归类进「其他综合」并标待归类），消失的保留并标无记录。
+解析后先预览确认年份再应用；按 ID 与现有单位匹配（名称兜底），合并组按既有成员规则重新汇总，Emerald 预先绑定与分项再绑定按 ID/名称匹配同步重算（电子系列丛书是否加入保持当前选择），新数据库按名称关键词归类（无法归类进「其他综合」并标待归类），消失的保留并标无记录。
 文件仅在本机浏览器解析处理，不外传；更新年份限 2024–2026 窗口内。">ⓘ</span>
       </span>
     </div>
@@ -312,13 +317,20 @@ td summary{cursor:pointer;color:var(--bind);min-height:28px;display:flex;align-i
             <button class="btn small" id="clearSel">清空选择</button>
           </div>
           <div class="bind-box">
-            <div class="bind-title">绑定为一个单位</div>
-            <p>勾选多个产品，绑定为一个单位比较。
-              <span class="info-icon" tabindex="0" role="button" aria-label="绑定说明" data-pop-title="绑定为一个单位" data-pop-body="Emerald管理学期刊数据库与Emerald回溯期刊全文数据库已预先绑定为「Emerald期刊（管理学+回溯）」；在该绑定卡片上可一键加入Emerald电子系列丛书变为「Emerald全部」，也可移出恢复两刊绑定，总值、分项与占比随之重算。
-同一数据商的多个产品也可自建绑定：先勾选（可用上方搜索整组全选），再点绑定。绑定后成员不再单独重复计入；绑定组可展开分项查看各成员三年值与占绑定总值比例，并可勾选「单独呈现」与绑定总值并列比较（汇总不重复计入）。可建多个绑定单位互比，可增删成员、改名、解绑。绑定只在当前页面内保持，刷新后恢复 Emerald 预先绑定。">ⓘ</span></p>
-            <button class="btn primary" id="bindBtn" disabled>绑定所选为一个单位</button>
+            <div class="bind-title">绑定为一个单位（分项可再绑定）</div>
+            <p>展开合并组「分项」勾选子入口（可跨不同合并组，也可混选普通数据库），再点「绑定所选（N 个）」命名生成新绑定单位。
+              <span class="info-icon" tabindex="0" role="button" aria-label="绑定与分项再绑定说明" data-pop-title="绑定与分项再绑定" data-pop-body="分项再绑定路径：① 在左侧展开任一合并组（如知网、EBSCO、BvD）的「分项」，勾选任意子入口，可跨不同合并组勾选，也可同时勾选普通数据库混选；② 点「绑定所选（N 个）」；③ 在表单中核对成员（可增删勾选）、命名后确认，即生成新的绑定单位参与图表、明细与汇总，分项仍可展开查看三年值与占绑定总值比例，也可勾选「单独呈现」与绑定总值并列。
+与原合并组同时选中时，图表与明细并列呈现，汇总合计与「占所选」分母只计一次、不重复计数，并有提示。绑定卡片上可改名、增删成员（普通数据库或合并组分项均可加入）、开关「计入比较」、解绑；解绑后分项恢复单独呈现。
+Emerald管理学期刊数据库与Emerald回溯期刊全文数据库已预先绑定为「Emerald期刊（管理学+回溯）」；在其卡片上可一键加入Emerald电子系列丛书变为「Emerald全部」，也可移出恢复两刊绑定。绑定只在当前页面内保持，刷新后恢复 Emerald 预先绑定。">ⓘ</span></p>
+            <button class="btn primary" id="bindBtn" disabled>绑定所选（需至少勾选 2 个）</button>
             <div class="bind-form" id="bindForm" hidden>
               <input type="text" id="bindName" placeholder="自定义单位名称，如 Wiley（数据商）" aria-label="绑定单位名称">
+              <div class="bind-form-hint" id="bindFormHint"></div>
+              <div class="bind-pick-actions">
+                <button type="button" class="btn small" id="bindPickParts">只选分项</button>
+                <button type="button" class="btn small" id="bindPickAll">全选</button>
+                <button type="button" class="btn small" id="bindPickNone">清空勾选</button>
+              </div>
               <div class="bind-members" id="bindMembers"></div>
               <div class="bind-actions">
                 <button class="btn primary small" id="bindConfirm">确认绑定</button>
@@ -394,7 +406,8 @@ td summary{cursor:pointer;color:var(--bind);min-height:28px;display:flex;align-i
         · 合并组（知网、EBSCO、BvD、SSCI+SCIE、WRDS、SAGE）已先汇总子入口再分类；各年子入口数不在列表/表格中直接显示，点合并组名称旁的 ⓘ 可查看完整说明（如「子入口数：2024 年 3 个、2025 年 4 个、2026 年 4 个，2025 年新增 1 个」），子入口数有变化时跨年增幅含子入口进出影响。左侧列表与明细表中每个合并组都可<b>展开分项</b>，逐个子入口显示 2024/2025/2026 点击量（空缺为「—无记录」）与占合并组比例；分项可单独勾选，与合并总值并列呈现于图表与明细，<b>汇总合计不重复计入</b>已含于合并总值的分项（合并组未选时，分项按自身值计入）。<br>
         · Emerald管理学期刊数据库与Emerald回溯期刊全文数据库已<b>预先绑定</b>为「Emerald期刊（管理学+回溯）」，与合并组同等待遇：总值、分项展开、单独呈现与不重复计数规则相同。在其绑定卡片上可一键加入Emerald电子系列丛书变为「Emerald全部」，也可移出恢复两刊绑定，总值、分项与占比随之重算。<br>
         · 绑定单位三年值＝成员有记录年份求和；成员有年份空缺时，该年值旁标 ⚠，增幅照常计算但标注「受成员进出影响」。绑定组同样可展开分项查看各成员三年值与占绑定总值比例，并可勾选「单独呈现」与绑定总值并列比较，汇总不重复计入。绑定只在当前页面内保持，刷新后恢复 Emerald 预先绑定。<br>
-        · 上传更新数据：按 ID 与现有单位匹配（名称兜底）更新对应年份，合并组按既有成员规则对新数据重新汇总，各子入口分项三年值同步重算；Emerald 预先绑定按 ID/名称匹配同步重算，电子系列丛书是否加入保持当前选择；新出现的数据库按名称关键词与现有类别规则归类，无法归类的进「其他综合」并标注待归类；原有但新数据中消失的保留并标无记录。上传文件<b>仅在本机浏览器解析处理，不外传</b>；解析失败不改动现有数据，可用「恢复内置数据」还原。更新年份限 2024–2026 三年窗口内。
+        · <b>分项再绑定</b>：展开合并组「分项」勾选任意子入口（可跨不同合并组，也可混选普通数据库），点左侧「绑定所选（N 个）」命名确认，即生成新的绑定单位参与图表、明细与汇总，分项仍可展开查看。与原合并组同时选中时并列呈现，<b>汇总合计与「占所选」分母只计一次</b>并有提示；绑定卡片上可改名、增删成员（普通数据库或合并组分项均可加入）、开关「计入比较」与解绑，解绑后分项恢复单独呈现。应用预设或清空选择会暂停再绑定单位计入（定义保留，在卡片上重新勾选「计入比较」即可）。<br>
+        · 上传更新数据：按 ID 与现有单位匹配（名称兜底）更新对应年份，合并组按既有成员规则对新数据重新汇总，各子入口分项三年值同步重算；Emerald 预先绑定与分项再绑定同步重算，电子系列丛书是否加入保持当前选择；新出现的数据库按名称关键词与现有类别规则归类，无法归类的进「其他综合」并标注待归类；原有但新数据中消失的保留并标无记录。上传文件<b>仅在本机浏览器解析处理，不外传</b>；解析失败不改动现有数据，可用「恢复内置数据」还原。更新年份限 2024–2026 三年窗口内。
           </div>
         </details>
       </section>
@@ -442,7 +455,8 @@ var NUM_CATS = ["数值型数据库","单独预约终端","试用数据库"];
 
 var state = {
   selected: new Set(),
-  bindings: [],            // {id,name,members:[ids],color}
+  bindings: [],            // {id,name,color,on,items:["u:<unitId>"/"p:<unitId>:<成员序号>"]}
+  bindPicks: new Set(),    // 手动勾选的待绑定项（分项/普通单位），预设或清空时重置
   compare: null,           // [{label,cats:[...]}]
   view: "compare",
   chartType: "bar",
@@ -506,7 +520,7 @@ function emeraldBinding(){
 function syncEmeraldBindingName(b){
   if(!b || b.preset!=="emerald" || b.autoName===false) return;
   var ebook = emeraldUnit(EMERALD_EBOOK);
-  var hasEbook = !!(ebook && b.members.indexOf(ebook.id)>=0);
+  var hasEbook = !!(ebook && bindingHasUnit(b, ebook.id));
   b.name = hasEbook ? EMERALD_NAME_ALL : EMERALD_NAME_2;
 }
 function createEmeraldBinding(selectMembers){
@@ -514,16 +528,99 @@ function createEmeraldBinding(selectMembers){
   var journals = EMERALD_JOURNALS.map(emeraldUnit).filter(Boolean);
   if(journals.length<2) return null;
   if(journals.some(function(u){ return boundBindingOf(u.id); })) return null;
-  var b = {id:++bindSeq, name:EMERALD_NAME_2, preset:"emerald", autoName:true,
-           members:journals.map(function(u){ return u.id; }),
+  var b = {id:++bindSeq, name:EMERALD_NAME_2, preset:"emerald", autoName:true, on:true,
+           items:journals.map(function(u){ return "u:"+u.id; }),
            color:BIND_COLORS[(bindSeq-1)%BIND_COLORS.length]};
   state.bindings.push(b);
-  if(selectMembers) b.members.forEach(function(id){ state.selected.add(id); });
+  if(selectMembers) journals.forEach(function(u){ state.selected.add(u.id); });
   return b;
 }
-function boundBindingOf(id){
-  for(var i=0;i<state.bindings.length;i++) if(state.bindings[i].members.indexOf(id)>=0) return state.bindings[i];
+/* ---------- 绑定成员项：普通/合并单位 "u:<id>" 与合并组分项 "p:<unitId>:<序号>" ---------- */
+function resolveItem(key){
+  var p = String(key).split(":");
+  if(p[0]==="u"){
+    var u = UNITS[+p[1]];
+    if(!u) return null;
+    return {key:key, type:"unit", unit:u, idx:null, name:u.name, y:u.y, cat:u.cat,
+            source:u.cat, groupLabel:null};
+  }
+  if(p[0]==="p"){
+    var gu = UNITS[+p[1]], md = gu && gu.memberData && gu.memberData[+p[2]];
+    if(!md) return null;
+    return {key:key, type:"part", unit:gu, idx:+p[2], name:md.name, y:md.y, cat:gu.cat,
+            source:groupShortName(gu)+" 分项", groupLabel:groupShortName(gu)};
+  }
   return null;
+}
+function bindingItems(b){
+  return (b.items||[]).map(resolveItem).filter(Boolean);
+}
+function bindingHasUnit(b,id){
+  return (b.items||[]).indexOf("u:"+id)>=0;
+}
+function boundBindingOf(id){
+  for(var i=0;i<state.bindings.length;i++)
+    if(bindingHasUnit(state.bindings[i], id)) return state.bindings[i];
+  return null;
+}
+function partBindingOf(unitId, idx){
+  var key = "p:"+unitId+":"+idx;
+  for(var i=0;i<state.bindings.length;i++)
+    if((state.bindings[i].items||[]).indexOf(key)>=0) return state.bindings[i];
+  return null;
+}
+function itemComplete(it){ return it.y.every(function(v){ return v!=null; }); }
+/* 成员是否计入绑定总值：单位成员由左侧勾选决定，分项成员由绑定卡片「计入比较」决定 */
+function bindingActiveItems(b){
+  return bindingItems(b).filter(function(it){
+    if(it.type==="unit")
+      return state.selected.has(it.unit.id) && (!state.completeOnly || isComplete(it.unit));
+    return b.on!==false && (!state.completeOnly || itemComplete(it));
+  });
+}
+function bindingHasParts(b){
+  return (b.items||[]).some(function(k){ return k.charAt(0)==="p"; });
+}
+/* 分项是否已被其再绑定单位计入（汇总时不再单独计入） */
+function bindingCoversPart(unitId, idx){
+  var b = partBindingOf(unitId, idx);
+  if(!b || b.on===false) return false;
+  var it = resolveItem("p:"+unitId+":"+idx);
+  return !!it && (!state.completeOnly || itemComplete(it));
+}
+function itemPseudo(it){
+  if(it.type==="unit") return it.unit;
+  return {name:it.name, cat:it.cat, y:it.y, merged:false,
+          present:it.y.map(function(v){ return v==null?0:1; }),
+          _partKey:it.key, _partGroupId:it.unit.id, _partIdx:it.idx};
+}
+function itemBindable(it){
+  if(!it) return false;
+  return it.type==="unit" ? !boundBindingOf(it.unit.id)
+                          : !partBindingOf(it.unit.id, it.idx);
+}
+/* 待绑定候选：以手动勾选项为准（分项可跨组、混选普通数据库；搜索全选、整类勾选亦计入），
+   预设带入的勾选不自动成为待绑定项，避免误绑整组。
+   extra 为其余已勾选项，表单中默认不勾选、可加入混选（有搜索词时按搜索过滤）。 */
+function bindCandidates(){
+  var picks = Array.from(state.bindPicks).map(resolveItem).filter(itemBindable);
+  var pickKeys = new Set(picks.map(function(it){ return it.key; }));
+  var q = state.search.trim().toLowerCase();
+  var extra = [];
+  UNITS.forEach(function(u){
+    if(state.selected.has(u.id) && !boundBindingOf(u.id) && !pickKeys.has("u:"+u.id)
+       && (!q || matchesSearch(u)))
+      extra.push(resolveItem("u:"+u.id));
+  });
+  state.selectedParts.forEach(function(key){
+    var p = key.split(":");
+    if(p[0]!=="m") return;
+    var it = resolveItem("p:"+p[1]+":"+p[2]);
+    if(itemBindable(it) && !pickKeys.has(it.key)
+       && (!q || it.name.toLowerCase().indexOf(q)>=0))
+      extra.push(it);
+  });
+  return {primary:picks, extra:extra};
 }
 function effectiveUnits(){
   return UNITS.filter(function(u){
@@ -547,12 +644,11 @@ function memberParts(u){
   });
 }
 function bindingTotalY(b){
-  var sel = b.members.map(function(id){return UNITS[id];})
-    .filter(function(u){ return u && state.selected.has(u.id); });
-  var list = sel.length ? sel : b.members.map(function(id){return UNITS[id];}).filter(Boolean);
+  var active = bindingActiveItems(b);
+  var list = active.length ? active : bindingItems(b);
   return [0,1,2].map(function(i){
     var s=null;
-    list.forEach(function(u){ if(u.y[i]!=null) s=(s||0)+u.y[i]; });
+    list.forEach(function(it){ if(it.y[i]!=null) s=(s||0)+it.y[i]; });
     return s;
   });
 }
@@ -574,13 +670,15 @@ function selectedPartList(){
     if(p[0]==="m"){
       var u = UNITS[+p[1]], md = u && u.memberData && u.memberData[+p[2]];
       if(!md) return;
+      var pb = partBindingOf(u.id, +p[2]);
       d = {key:key, kind:"merged", groupUnit:u, groupLabel:groupShortName(u),
            name:md.name, y:md.y, cat:u.cat, groupY:u.y,
-           countedInAggregate: !effIds.has(u.id)};
+           boundIn: pb ? pb.name : null,
+           countedInAggregate: !effIds.has(u.id) && !bindingCoversPart(u.id, +p[2])};
     } else if(p[0]==="b"){
       var b = state.bindings.filter(function(x){return x.id===+p[1];})[0];
       var mu = UNITS[+p[2]];
-      if(!b || !mu || b.members.indexOf(mu.id)<0) return;
+      if(!b || !mu || !bindingHasUnit(b, mu.id)) return;
       d = {key:key, kind:"binding", binding:b, memberUnit:mu, groupLabel:b.name,
            name:mu.name, y:mu.y, cat:mu.cat, groupY:bindingTotalY(b),
            countedInAggregate: !effIds.has(mu.id)};
@@ -601,11 +699,22 @@ function partEntity(d){
   e.part = d; e.partOf = d.groupLabel;
   return e;
 }
-/* 所选合计：单位 + 未被合并/绑定总值包含的分项，避免重复计数 */
+/* 所选合计：已选单位（含绑定单位成员）+ 未被合并/绑定总值包含的单独呈现分项
+   + 再绑定单位中未被原合并组覆盖的分项成员，避免重复计数 */
 function aggregateEntity(){
   var units = effectiveUnits().slice();
+  var effIds = new Set(units.map(function(u){ return u.id; }));
   selectedPartList().forEach(function(d){
     if(d.visible && d.countedInAggregate) units.push(partPseudo(d));
+  });
+  var addedParts = new Set();
+  state.bindings.forEach(function(b){
+    bindingActiveItems(b).forEach(function(it){
+      if(it.type!=="part" || addedParts.has(it.key)) return;
+      if(effIds.has(it.unit.id)) return;   // 原合并组已选，分项已含于其总值
+      addedParts.add(it.key);
+      units.push(itemPseudo(it));
+    });
   });
   return sumEntity("所选合计","",units,"group",null);
 }
@@ -624,12 +733,15 @@ function sumEntity(label, catLabel, units, kind, color){
           y:y, miss:miss, mergedVar:mergedVar,
           anyMiss: miss[0]||miss[1]||miss[2]};
 }
-function bindingEntity(b, effIds){
-  var members = b.members.map(function(id){return UNITS[id];})
-    .filter(function(u){ return effIds.has(u.id); });
-  if(!members.length) return null;
-  var e = sumEntity(b.name, "绑定单位 · "+members.length+" 个成员", members, "binding", b.color);
-  e.binding = b; e.totalMembers = b.members.length;
+function bindingEntity(b){
+  var active = bindingActiveItems(b);
+  if(!active.length) return null;
+  var partCount = active.filter(function(it){ return it.type==="part"; }).length;
+  var label = "绑定单位 · "+active.length+" 个成员计入"
+    + (active.length < (b.items||[]).length ? "（共 "+b.items.length+" 个）" : "")
+    + (partCount ? " · 含分项 "+partCount+" 个" : "");
+  var e = sumEntity(b.name, label, active.map(itemPseudo), "binding", b.color);
+  e.binding = b; e.totalMembers = (b.items||[]).length; e.items = active;
   return e;
 }
 function entitiesForView(){
@@ -643,7 +755,7 @@ function entitiesForView(){
     }).filter(function(e){ return e.units.length>0; });
   }
   var singles = eff.filter(function(u){ return !boundBindingOf(u.id); });
-  var binds = state.bindings.map(function(b){ return bindingEntity(b,effIds); })
+  var binds = state.bindings.map(function(b){ return bindingEntity(b); })
     .filter(Boolean);
   var parts = selectedPartList().filter(function(d){ return d.visible; });
   if(state.view==="cat"){
@@ -769,10 +881,10 @@ function unitBadges(u){
     h += ' ' + infoIcon(varies ? "合并组 · 子入口数变化" : "合并组 · 子入口数",
       presentSentence(u)
       + (varies ? "\n跨年增幅含子入口进出影响。" : "\n跨年增幅不含子入口进出影响。")
-      + "\n点「分项」可展开 "+(u.members||[]).length+" 个子入口，逐个查看三年点击量与占合并组比例，并可单独勾选与合并总值并列比较（汇总不重复计入）。");
+      + "\n点「分项」可展开 "+(u.members||[]).length+" 个子入口，逐个查看三年点击量与占合并组比例；勾选子入口可单独呈现，也可跨合并组混选普通数据库后点「绑定所选（N 个）」再绑定为新单位（与合并总值并列时汇总不重复计入）。");
   }
   if(b) h += '<span class="badge bind" tabindex="0" role="button" data-pop-title="已绑定"'
-    + ' data-pop-body="'+esc("已绑定为「"+b.name+"」（"+b.members.length+" 个成员），成员不再单独重复计入。")+'">已绑定：'+esc(b.name)+'</span>';
+    + ' data-pop-body="'+esc("已绑定为「"+b.name+"」（"+(b.items||[]).length+" 个成员），成员不再单独重复计入。")+'">已绑定：'+esc(b.name)+'</span>';
   if(u.isNew) h += '<span class="badge new" tabindex="0" role="button" data-pop-title="上传新增"'
     + ' data-pop-body="'+esc("上传更新时新出现的数据库，已按名称关键词自动归入「"+u.cat+"」。")+'">新增</span>';
   if(u.pendingCat) h += '<span class="badge pending" tabindex="0" role="button" data-pop-title="待归类"'
@@ -817,19 +929,26 @@ function renderList(){
           var selParts = u.memberData.filter(function(md,mi){
             return state.selectedParts.has("m:"+u.id+":"+mi);
           }).length;
+          var boundParts = u.memberData.filter(function(md,mi){
+            return !!partBindingOf(u.id, mi);
+          }).length;
           h += '<button type="button" class="parts-toggle" data-parts-toggle="'+u.id+'"'
             + ' aria-expanded="'+open+'">分项（'+u.memberData.length+' 个子入口'
-            + (selParts ? '，已单独呈现 '+selParts+' 个' : '')+'） '+(open?"▾":"▸")+'</button>';
+            + (selParts ? '，已单独呈现 '+selParts+' 个' : '')
+            + (boundParts ? '，已再绑定 '+boundParts+' 个' : '')+'） '+(open?"▾":"▸")+'</button>';
           if(open){
             h += '<div class="parts-box"><div class="parts-note">合并总值 '
               + partValsHTML(u.y, null).replace(/（占组[^）]*）/g,"")
-              + '。勾选分项可单独加入比较，与合并总值并列呈现；汇总合计不重复计入已含于合并总值的分项。</div>'
+              + '。勾选子入口可单独呈现；勾选任意分项（可跨合并组、也可混选普通数据库）后，点上方「绑定所选（N 个）」即可再绑定为新单位。与合并总值并列时汇总不重复计入。</div>'
               + memberParts(u).map(function(mp){
                   var key = "m:"+u.id+":"+mp.idx;
+                  var pb = partBindingOf(u.id, mp.idx);
                   return '<label class="part-row"><input type="checkbox" data-part="'+key+'"'
                     + (state.selectedParts.has(key)?" checked":"")
-                    + ' aria-label="单独呈现分项 '+esc(mp.name)+'">'
-                    + '<span class="p-main"><span class="p-name">'+highlightName(mp.name,q)+'</span>'
+                    + ' aria-label="勾选分项 '+esc(mp.name)+'（单独呈现 / 待再绑定）">'
+                    + '<span class="p-main"><span class="p-name">'+highlightName(mp.name,q)
+                    + (pb ? '<span class="badge bind">已再绑定：'+esc(pb.name)+'</span>' : '')
+                    + '</span>'
                     + '<br><span class="p-vals">'+partValsHTML(mp.y, u.y)+'</span></span></label>';
                 }).join("")
               + '</div>';
@@ -881,14 +1000,14 @@ function renderList(){
   $("asideSelCount").textContent = "（已选 "+state.selected.size
     + (state.selectedParts.size ? " · 分项 "+state.selectedParts.size : "")+"）";
   // bind button state
-  var unboundSel = UNITS.filter(function(u){
-    return state.selected.has(u.id) && !boundBindingOf(u.id);
-  });
+  var cand = bindCandidates();
   var bb = $("bindBtn");
-  bb.disabled = unboundSel.length < 2;
-  bb.textContent = unboundSel.length>=2
-    ? "绑定所选 "+unboundSel.length+" 个为一个单位"
-    : "绑定所选为一个单位（需勾选至少 2 个未绑定单位）";
+  bb.disabled = cand.primary.length < 2;
+  bb.textContent = cand.primary.length>=2
+    ? "绑定所选（"+cand.primary.length+" 个）"
+    : cand.primary.length===1
+      ? "绑定所选（1 个，还需再勾选 1 个分项或数据库）"
+      : "绑定所选（需至少勾选 2 个分项或数据库）";
   renderBindings();
 }
 function renderEmeraldPreset(){
@@ -914,20 +1033,21 @@ function renderBindings(){
   var box = $("bindingList");
   if(!state.bindings.length){ box.innerHTML=""; renderEmeraldPreset(); return; }
   box.innerHTML = state.bindings.map(function(b){
-    var members = b.members.map(function(id){return UNITS[id];}).filter(Boolean);
-    var selMembers = members.filter(function(u){return state.selected.has(u.id);});
+    var items = bindingItems(b);
+    var active = bindingActiveItems(b);
+    var partItems = items.filter(function(it){ return it.type==="part"; });
     function totalsOf(list){
       return [0,1,2].map(function(i){
         var s=null, miss=false;
-        list.forEach(function(u){ if(u.y[i]==null) miss=true; else s=(s||0)+u.y[i]; });
+        list.forEach(function(it){ if(it.y[i]==null) miss=true; else s=(s||0)+it.y[i]; });
         return s==null ? "—" : fmt(s)+(miss?" ⚠":"");
       });
     }
-    var yAll = totalsOf(members), ySel = totalsOf(selMembers);
+    var yAll = totalsOf(items), yActive = totalsOf(active);
     var emeraldActions = "";
     if(b.preset==="emerald"){
       var ebook = emeraldUnit(EMERALD_EBOOK);
-      var hasEbook = !!(ebook && b.members.indexOf(ebook.id)>=0);
+      var hasEbook = !!(ebook && bindingHasUnit(b, ebook.id));
       var ebookElsewhere = !!(ebook && !hasEbook && boundBindingOf(ebook.id));
       emeraldActions = '<div class="binding-actions">'
         + '<span class="badge bind">预先绑定</span>'
@@ -945,37 +1065,59 @@ function renderBindings(){
       var us = unbound.filter(function(u){return u.cat===cat;}).sort(comparePhonetic);
       if(!us.length) return "";
       return '<optgroup label="'+esc(cat)+'">'+us.map(function(u){
-        return '<option value="'+u.id+'">'+esc(u.name)+'</option>';
+        return '<option value="u:'+u.id+'">'+esc(u.name)+'</option>';
       }).join("")+'</optgroup>';
     }).join("");
+    opts += UNITS.filter(function(u){ return u.merged && u.memberData; }).map(function(u){
+      var ps = memberParts(u).filter(function(mp){ return !partBindingOf(u.id, mp.idx); });
+      if(!ps.length) return "";
+      return '<optgroup label="'+esc(groupShortName(u))+' 分项（子入口）">'+ps.map(function(mp){
+        return '<option value="p:'+u.id+':'+mp.idx+'">'+esc(mp.name)+'</option>';
+      }).join("")+'</optgroup>';
+    }).join("");
+    var anySolo = items.some(function(it){
+      var k = it.type==="unit" ? "b:"+b.id+":"+it.unit.id : "m:"+it.unit.id+":"+it.idx;
+      return state.selectedParts.has(k);
+    });
     return '<div class="binding-card" data-binding="'+b.id+'">'
       + '<div class="b-head"><span style="color:'+b.color+'">⬢</span>'
       + '<input class="b-name" data-rename="'+b.id+'" value="'+esc(b.name)+'" aria-label="绑定单位名称">'
-      + '<button class="btn small danger" data-del-binding="'+b.id+'">删除绑定</button></div>'
-      + '<div class="b-meta">'+members.length+' 个成员（已勾选 '+selMembers.length+' 个计入）'
-      + '· 全部成员三年合计（2024 / 2025 / 2026）'+yAll.join(" / ")
-      + (selMembers.length && selMembers.length<members.length
-          ? ' · 已勾选计入 '+ySel.join(" / ") : "")
+      + '<button class="btn small danger" data-del-binding="'+b.id+'">解绑</button></div>'
+      + '<div class="b-meta">'+items.length+' 个成员'
+      + (partItems.length ? '（分项 '+partItems.length+' 个 · 单位 '+(items.length-partItems.length)+' 个）' : '')
+      + '，已计入 '+active.length+' 个'
+      + ' · 全部成员三年合计（2024 / 2025 / 2026）'+yAll.join(" / ")
+      + (active.length && active.length<items.length
+          ? ' · 已计入合计 '+yActive.join(" / ") : "")
+      + '</div>'
+      + '<div class="binding-actions"><label class="binding-on">'
+      + '<input type="checkbox" data-binding-on="'+b.id+'"'
+      + (active.length ? " checked" : "")
+      + ' aria-label="将绑定单位 '+esc(b.name)+' 计入比较">计入比较</label>'
+      + (partItems.length && b.on===false
+          ? '<span class="b-note">分项成员暂未计入，勾选「计入比较」启用。</span>' : "")
       + '</div>'
       + emeraldActions
-      + '<details'+(members.some(function(u){
-          return state.selectedParts.has("b:"+b.id+":"+u.id);
-        }) ? " open" : "")+'><summary>分项 · 成员清单与增删成员</summary>'
-      + '<div class="b-meta">各成员三年值与占绑定总值比例；勾选「单独呈现」可与绑定总值并列比较，汇总不重复计入。成员是否计入绑定总值由左侧列表勾选决定。</div>'
-      + members.map(function(u){
-          var ml = missLabel(u);
-          var key = "b:"+b.id+":"+u.id;
-          return '<div class="member-row"><span>'+esc(u.name)
+      + '<details'+(anySolo ? " open" : "")+'><summary>分项 · 成员清单与增删成员</summary>'
+      + '<div class="b-meta">各成员三年值与占绑定总值比例；勾选「单独呈现」可与绑定总值并列比较，汇总不重复计入。单位成员是否计入由左侧列表勾选决定，分项成员由上方「计入比较」决定；下方可加入普通数据库或合并组分项。</div>'
+      + items.map(function(it){
+          var ml = it.type==="unit" ? missLabel(it.unit)
+            : (itemComplete(it) ? "" : "有年份空缺");
+          var key = it.type==="unit" ? "b:"+b.id+":"+it.unit.id
+                                     : "m:"+it.unit.id+":"+it.idx;
+          var isActive = active.some(function(a){ return a.key===it.key; });
+          return '<div class="member-row"><span>'+esc(it.name)
+            + (it.type==="part" ? '<span class="badge bind">分项 · 属'+esc(it.groupLabel)+'</span>' : "")
             + (ml?' <span class="badge miss">⚠ '+ml+'</span>':"")
-            + (state.selected.has(u.id)?"":' <span class="badge miss">未勾选计入</span>')
-            + '<br><span style="color:var(--muted)">'+esc(u.cat)+' · '
-            + partValsHTML(u.y, bindingTotalY(b))+'</span>'
+            + (isActive?"":' <span class="badge miss">未计入</span>')
+            + '<br><span style="color:var(--muted)">'+esc(it.source)+' · '
+            + partValsHTML(it.y, bindingTotalY(b))+'</span>'
             + '<br><label class="solo-check"><input type="checkbox" data-solo-part="'+key+'"'
             + (state.selectedParts.has(key)?" checked":"")
-            + ' aria-label="单独呈现成员 '+esc(u.name)+'">单独呈现</label></span>'
-            + '<button class="btn small" data-remove-member="'+b.id+':'+u.id+'">移出</button></div>';
+            + ' aria-label="单独呈现成员 '+esc(it.name)+'">单独呈现</label></span>'
+            + '<button class="btn small" data-remove-item="'+b.id+'|'+it.key+'">移出</button></div>';
         }).join("")
-      + '<div class="add-member"><select data-add-select="'+b.id+'" aria-label="选择要加入的数据库">'+opts+'</select>'
+      + '<div class="add-member"><select data-add-select="'+b.id+'" aria-label="选择要加入的数据库或分项">'+opts+'</select>'
       + '<button class="btn small" data-add-member="'+b.id+'">加入</button></div>'
       + '</details></div>';
   }).join("");
@@ -1026,15 +1168,45 @@ function renderSummary(){
           + hiddenParts.map(function(d){return d.name;}).join("、")
           +"），汇总、图表与明细均不含它们；勾选状态保留。"));
   }
+  // 再绑定分项与原合并组同时选中：并列呈现，汇总只计一次
+  var effIds = new Set(eff.map(function(u){ return u.id; }));
+  var overlapItems = [];
+  state.bindings.forEach(function(b){
+    bindingActiveItems(b).forEach(function(it){
+      if(it.type==="part" && effIds.has(it.unit.id))
+        overlapItems.push({it:it, binding:b});
+    });
+  });
+  if(overlapItems.length){
+    warns.push("<span>⚠ <b>再绑定与原合并组同时选中</b>（"+overlapItems.length+" 个分项重叠）</span> "
+      + infoIcon("再绑定不重复计数",
+          "重叠分项："+overlapItems.map(function(o){
+            return o.it.name+"（属"+o.it.groupLabel+"，已再绑定为「"+o.binding.name+"」）";
+          }).join("、")
+          +"。这些分项同时含于原合并组总值与再绑定单位总值：图表与明细中并列呈现以便单独查看，汇总合计与「占所选」分母只计一次、不重复计数。"));
+  }
+  if(state.completeOnly){
+    var hiddenBindParts = [];
+    state.bindings.forEach(function(b){
+      if(b.on===false) return;
+      bindingItems(b).forEach(function(it){
+        if(it.type==="part" && !itemComplete(it)) hiddenBindParts.push(it);
+      });
+    });
+    if(hiddenBindParts.length)
+      warns.push("<span>已剔除 "+hiddenBindParts.length+" 个有年份空缺的再绑定分项</span> "
+        + infoIcon("仅看三年均有记录（再绑定分项）",
+            "「仅看三年均有记录」已剔除绑定单位中 "+hiddenBindParts.length+" 个有年份空缺的分项成员（"
+            + hiddenBindParts.map(function(it){return it.name;}).join("、")
+            +"），绑定总值、汇总、图表与明细均不含它们；绑定定义保留。"));
+  }
   $("warnBar").innerHTML = warns.length
     ? '<div class="warn-bar">'+warns.join("")+'</div>' : "";
   var wc = $("warnCompleteBtn");
   if(wc) wc.onclick = function(){ setCompleteOnly(true); };
 
   var bindCount = state.bindings.filter(function(b){
-    return b.members.some(function(id){
-      return state.selected.has(id) && (!state.completeOnly || isComplete(UNITS[id]));
-    });
+    return bindingActiveItems(b).length>0;
   }).length;
   var cards = "";
   cards += '<div class="card"><div class="c-year">所选单位</div>'
@@ -1042,7 +1214,8 @@ function renderSummary(){
     + '<div class="c-share">'+(bindCount? "含 "+bindCount+" 个绑定单位 · ":"")
     + (visParts.length? "分项单独呈现 "+visParts.length+" 个 · ":"")
     + (missUnits.length? missUnits.length+" 个有年份空缺" : "三年均有记录")+'</div>'
-    + '<div class="c-growth">2026 较 2024：'+(eff.length?growthHTML(agg,0,2):"—")+'</div></div>';
+    + '<div class="c-growth">2026 较 2024：'
+    + ((eff.length||visParts.length||bindCount)?growthHTML(agg,0,2):"—")+'</div></div>';
   YEARS.forEach(function(yr,i){
     cards += '<div class="card"><div class="c-year">'+yr+' 年点击合计</div>'
       + '<div class="c-val num">'+(agg.y[i]==null?"—":fmt(agg.y[i]))
@@ -1068,7 +1241,19 @@ function chartSeries(){
       return !(e.kind==="part" && !e.part.countedInAggregate);
     });
     var restUnits = [];
-    restForSum.forEach(function(e){ restUnits = restUnits.concat(e.units); });
+    var restUnitIds = new Set();
+    restForSum.forEach(function(e){
+      e.units.forEach(function(u){ if(u.id!=null) restUnitIds.add(u.id); });
+    });
+    restForSum.forEach(function(e){
+      // 再绑定分项若其原合并组也在其余合计内，不重复计入
+      var us = e.kind==="binding"
+        ? e.units.filter(function(u){
+            return !(u._partGroupId!=null && restUnitIds.has(u._partGroupId));
+          })
+        : e.units;
+      restUnits = restUnits.concat(us);
+    });
     var restEnt = sumEntity("其余 "+restForSum.length+" 个单位合计","",restUnits,"rest","#94a3b8");
     ents = top.concat(restForSum.length ? [restEnt] : []);
     note = "逐个呈现时图表显示 2026 年前 12 个单位，其余 "+restForSum.length+" 个合并为「其余合计」（明细表仍逐个列出）"
@@ -1119,7 +1304,15 @@ function chartTipBody(e,i){
   if(e.kind==="part"){
     var sh = partShare(e.y[i], e.part.groupY && e.part.groupY[i]);
     lines.push("分项 · 属"+e.partOf+(sh==null?"":"，占该组该年 "+pct(sh, sh<0.01?2:1))
-      + (e.part.countedInAggregate ? "" : "\n已含于合并总值，汇总不重复计入"));
+      + (e.part.boundIn ? "\n已再绑定为「"+e.part.boundIn+"」" : "")
+      + (e.part.countedInAggregate ? "" : "\n已含于合并/绑定总值，汇总不重复计入"));
+  }
+  if(e.kind==="binding" && e.items){
+    var bParts = e.items.filter(function(it){ return it.type==="part"; });
+    if(bParts.length)
+      lines.push("绑定单位 · 含分项 "+bParts.length+" 个（"
+        + bParts.map(function(it){ return it.name+"（属"+it.groupLabel+"）"; }).join("、")
+        + "）\n与原合并组同时选中时汇总只计一次");
   }
   if(e.miss[i] && e.kind!=="part") lines.push("⚠ 含空缺：此值为有记录单位之和");
   return lines.join("\n");
@@ -1354,15 +1547,21 @@ function renderTable(){
     if(e.kind==="binding"){
       var bKey = "b"+e.binding.id;
       var bOpen = state.expandedTableParts.has(bKey);
+      var bPartCount = bindingItems(e.binding)
+        .filter(function(it){ return it.type==="part"; }).length;
       nameExtra = '<span class="badge bind">绑定单位</span>'
+        + (bPartCount ? '<span class="badge bind">含分项再绑定</span>' : "")
         + (e.binding.preset==="emerald" ? '<span class="badge bind">预先绑定</span>' : "")
         + '<button type="button" class="btn small parts-btn" data-table-parts="'+bKey+'"'
-        + ' aria-expanded="'+bOpen+'">分项（'+e.binding.members.length+' 个成员） '+(bOpen?"▾":"▸")+'</button>';
+        + ' aria-expanded="'+bOpen+'">分项（'+(e.binding.items||[]).length+' 个成员） '+(bOpen?"▾":"▸")+'</button>';
       if(bOpen){
-        var bItems = e.binding.members.map(function(id){ return UNITS[id]; })
-          .filter(Boolean)
+        var bItems = bindingItems(e.binding)
           .sort(function(a,b2){ return (b2.y[2]==null?-1:b2.y[2])-(a.y[2]==null?-1:a.y[2]); })
-          .map(function(u){ return {name:u.name, y:u.y, key:"b:"+e.binding.id+":"+u.id}; });
+          .map(function(it){
+            return {name:it.name, y:it.y,
+                    key: it.type==="unit" ? "b:"+e.binding.id+":"+it.unit.id
+                                          : "m:"+it.unit.id+":"+it.idx};
+          });
         subRows = partSubRows(bItems, bindingTotalY(e.binding), e.binding.name, true);
       }
     } else if(e.kind==="unit"){
@@ -1381,7 +1580,16 @@ function renderTable(){
       }
     } else if(e.kind==="part"){
       nameExtra = '<span class="badge part">分项 · 属'+esc(e.partOf)+'</span>'
-        + (e.part.countedInAggregate ? "" : '<span class="badge part">含于合并总值</span>');
+        + (e.part.boundIn ? '<span class="badge bind">已再绑定：'+esc(e.part.boundIn)+'</span>' : "")
+        + (e.part.countedInAggregate ? "" : '<span class="badge part">含于合并/绑定总值</span>');
+    }
+    var shareNote = "";
+    if(e.kind==="part" && !e.part.countedInAggregate)
+      shareNote = '<br><span class="part-share">含于合并/绑定总值</span>';
+    else if(e.kind==="binding" && e.items){
+      var effIdSet = new Set(effectiveUnits().map(function(u){ return u.id; }));
+      if(e.items.some(function(it){ return it.type==="part" && effIdSet.has(it.unit.id); }))
+        shareNote = '<br><span class="part-share">含分项已计入原合并组，汇总只计一次</span>';
     }
     html += '<tr>'
       + '<td data-label="名称"><span class="t-name"><span style="color:'+e.color+'">■</span> '+esc(e.label)+'</span>'+nameExtra+'</td>'
@@ -1391,8 +1599,7 @@ function renderTable(){
       + '<td data-label="2026">'+yearCell(e,2)+'</td>'
       + '<td data-label="2026占比(全部)" class="num">'+(e.y[2]==null?'<span class="miss-cell">—</span>':pct(e.y[2]/TOTALS[2],2))+'</td>'
       + '<td data-label="2026占所选" class="num">'+(e.y[2]==null||!selTotal2026?'<span class="miss-cell">—</span>'
-          :pct(e.y[2]/selTotal2026)
-           +((e.kind==="part"&&!e.part.countedInAggregate)?'<br><span class="part-share">含于合并总值</span>':""))+'</td>'
+          :pct(e.y[2]/selTotal2026)+shareNote)+'</td>'
       + '<td data-label="2026同比">'+growthHTML(e,1,2)+'</td>'
       + '<td data-label="2026较2024">'+growthHTML(e,0,2)+'</td>'
       + '</tr>' + subRows;
@@ -1418,6 +1625,11 @@ function manualSelectionChange(){
 function applyPreset(name){
   state.preset = name;
   state.selectedParts.clear();
+  state.bindPicks.clear();
+  // 预设重置选择：再绑定单位暂停计入（定义保留，卡片上可重新启用）
+  state.bindings.forEach(function(b){
+    if(name==="clear" || bindingHasParts(b)) b.on = false;
+  });
   document.querySelectorAll("#presets .btn").forEach(function(b){
     b.classList.toggle("active", b.dataset.preset===name);
   });
@@ -1461,12 +1673,18 @@ $("search").addEventListener("input",function(ev){
 });
 $("selectFiltered").addEventListener("click",function(ev){
   var matched = UNITS.filter(matchesSearch);
-  if(ev.target.dataset.mode==="on") matched.forEach(function(u){state.selected.add(u.id);});
-  else matched.forEach(function(u){state.selected.delete(u.id);});
+  if(ev.target.dataset.mode==="on") matched.forEach(function(u){
+    state.selected.add(u.id); state.bindPicks.add("u:"+u.id);
+    var b = boundBindingOf(u.id); if(b) b.on = true;
+  });
+  else matched.forEach(function(u){
+    state.selected.delete(u.id); state.bindPicks.delete("u:"+u.id);
+  });
   manualSelectionChange(); renderAll();
 });
 $("clearSel").addEventListener("click",function(){
-  state.selected.clear(); state.selectedParts.clear();
+  state.selected.clear(); state.selectedParts.clear(); state.bindPicks.clear();
+  state.bindings.forEach(function(b){ b.on = false; });
   manualSelectionChange(); renderAll();
 });
 $("asideToggle").addEventListener("click",function(){
@@ -1475,6 +1693,12 @@ $("asideToggle").addEventListener("click",function(){
 });
 function togglePart(key, on){
   if(on) state.selectedParts.add(key); else state.selectedParts.delete(key);
+  var p = key.split(":");
+  if(p[0]==="m"){
+    // 合并组分项勾选同时作为待再绑定项
+    if(on) state.bindPicks.add("p:"+p[1]+":"+p[2]);
+    else state.bindPicks.delete("p:"+p[1]+":"+p[2]);
+  }
   manualSelectionChange(); renderAll();
 }
 $("catList").addEventListener("change",function(ev){
@@ -1483,12 +1707,22 @@ $("catList").addEventListener("change",function(ev){
     togglePart(t.dataset.part, t.checked);
   } else if(t.dataset.unit!=null){
     var id=+t.dataset.unit;
-    if(t.checked) state.selected.add(id); else state.selected.delete(id);
+    if(t.checked){
+      state.selected.add(id); state.bindPicks.add("u:"+id);
+      var bb2 = boundBindingOf(id); if(bb2) bb2.on = true;
+    } else {
+      state.selected.delete(id); state.bindPicks.delete("u:"+id);
+    }
     manualSelectionChange(); renderAll();
   } else if(t.dataset.catCheck!=null){
     var cat=t.dataset.catCheck;
     UNITS.filter(function(u){return u.cat===cat;}).forEach(function(u){
-      if(t.checked) state.selected.add(u.id); else state.selected.delete(u.id);
+      if(t.checked){
+        state.selected.add(u.id); state.bindPicks.add("u:"+u.id);
+        var cb = boundBindingOf(u.id); if(cb) cb.on = true;
+      } else {
+        state.selected.delete(u.id); state.bindPicks.delete("u:"+u.id);
+      }
     });
     manualSelectionChange(); renderAll();
   }
@@ -1527,52 +1761,118 @@ $("catList").addEventListener("click",function(ev){
 });
 
 /* binding flow */
+function bindItemLabelHTML(it){
+  var ml = it.type==="unit" ? missLabel(it.unit)
+    : (itemComplete(it) ? "" : "有年份空缺");
+  return '<span>'+esc(it.name)
+    + (it.type==="part" ? '<span class="badge bind">分项 · 属'+esc(it.groupLabel)+'</span>' : "")
+    + (ml?' <span class="badge miss">⚠ '+ml+'</span>':"")
+    + '<br><span style="color:var(--muted)">'+esc(it.source)+' · '
+    + it.y.map(function(v){return v==null?"—":fmt(v);}).join(" / ")+'</span></span>';
+}
 $("bindBtn").addEventListener("click",function(){
-  var unboundSel = UNITS.filter(function(u){
-    return state.selected.has(u.id) && !boundBindingOf(u.id);
-  });
-  if(unboundSel.length<2) return;
+  var cand = bindCandidates();
+  if(cand.primary.length<2) return;
   var q = state.search.trim();
-  $("bindName").value = q ? q+"（绑定单位）" : "自定义单位 "+(state.bindings.length+1);
-  $("bindMembers").innerHTML = unboundSel.map(function(u){
-    var ml=missLabel(u);
-    return '<label><input type="checkbox" data-bind-member="'+u.id+'" checked>'
-      + '<span>'+esc(u.name)+(ml?' <span class="badge miss">⚠ '+ml+'</span>':"")
-      + '<br><span style="color:var(--muted)">'+esc(u.cat)+' · '
-      + u.y.map(function(v){return v==null?"—":fmt(v);}).join(" / ")+'</span></span></label>';
-  }).join("");
+  var partItems = cand.primary.filter(function(it){ return it.type==="part"; });
+  var groups = [];
+  partItems.forEach(function(it){
+    if(groups.indexOf(it.groupLabel)<0) groups.push(it.groupLabel);
+  });
+  $("bindName").value = q ? q+"（绑定单位）"
+    : partItems.length
+      ? (groups.length===1 ? groups[0]+"分项再绑定（"+cand.primary.length+" 个）"
+                           : "分项再绑定（"+cand.primary.length+" 个）")
+      : "自定义单位 "+(state.bindings.length+1);
+  $("bindFormHint").textContent = "核对成员后命名确认：已勾选 "+cand.primary.length+" 个"
+    + (partItems.length ? "（含分项 "+partItems.length+" 个，来自 "+groups.join("、")+"）" : "")
+    + "。可取消勾选或加入下方其他已勾选项混选，至少保留 2 个。"
+    + (cand.extra.length>40
+        ? "其余已勾选 "+cand.extra.length+" 个默认不加入（先用上方搜索缩小范围，再重新打开本表单即可加入混选）。"
+        : cand.extra.length ? "其余已勾选项默认不加入。" : "");
+  function sectionHTML(title, list, checked){
+    if(!list.length) return "";
+    return '<div class="bind-section">'+title+'</div>' + list.map(function(it){
+      return '<label><input type="checkbox" data-bind-item="'+it.key+'"'
+        + ' data-bind-type="'+it.type+'"' + (checked?" checked":"") + '>'
+        + bindItemLabelHTML(it)+'</label>';
+    }).join("");
+  }
+  var primaryParts = cand.primary.filter(function(it){ return it.type==="part"; });
+  var primaryUnits = cand.primary.filter(function(it){ return it.type==="unit"; });
+  $("bindMembers").innerHTML =
+      sectionHTML("分项（来自合并组）", primaryParts, true)
+    + sectionHTML("普通数据库 / 合并组单位", primaryUnits, true)
+    + (cand.extra.length<=40
+        ? sectionHTML("其他已勾选项（可加入混选）", cand.extra, false) : "");
   $("bindForm").hidden = false;
   $("bindName").focus(); $("bindName").select();
 });
+function setBindPickMode(mode){
+  document.querySelectorAll("[data-bind-item]").forEach(function(c){
+    c.checked = mode==="all" ? true
+      : mode==="parts" ? c.dataset.bindType==="part"
+      : false;
+  });
+}
+$("bindPickParts").addEventListener("click",function(){ setBindPickMode("parts"); });
+$("bindPickAll").addEventListener("click",function(){ setBindPickMode("all"); });
+$("bindPickNone").addEventListener("click",function(){ setBindPickMode("none"); });
 $("bindCancel").addEventListener("click",function(){ $("bindForm").hidden=true; });
 $("bindConfirm").addEventListener("click",function(){
-  var ids = Array.prototype.slice
-    .call(document.querySelectorAll("[data-bind-member]:checked"))
-    .map(function(c){return +c.dataset.bindMember;});
-  if(ids.length<2){ $("bindName").focus(); return; }
+  var keys = Array.prototype.slice
+    .call(document.querySelectorAll("[data-bind-item]:checked"))
+    .map(function(c){ return c.dataset.bindItem; })
+    .filter(function(k){ return itemBindable(resolveItem(k)); });
+  if(keys.length<2){
+    $("bindFormHint").textContent = "至少保留 2 个成员才能绑定，请再勾选分项或数据库。";
+    return;
+  }
   var name = $("bindName").value.trim() || ("自定义单位 "+(state.bindings.length+1));
-  state.bindings.push({id:++bindSeq, name:name, members:ids,
+  state.bindings.push({id:++bindSeq, name:name, items:keys, on:true,
                        color:BIND_COLORS[(bindSeq-1)%BIND_COLORS.length]});
+  keys.forEach(function(k){
+    var it = resolveItem(k);
+    state.bindPicks.delete(k);
+    if(it.type==="unit") state.selected.add(it.unit.id);
+    else state.selectedParts.delete("m:"+it.unit.id+":"+it.idx);
+  });
   $("bindForm").hidden = true;
   if(state.view==="compare"){ state.compare=null; state.view="db"; }
   state.preset=null;
   document.querySelectorAll("#presets .btn").forEach(function(b){b.classList.remove("active");});
   renderAll();
 });
+function deleteBinding(b, restoreSolo){
+  state.bindings = state.bindings.filter(function(x){ return x.id!==b.id; });
+  state.selectedParts.forEach(function(k){
+    if(k.indexOf("b:"+b.id+":")===0) state.selectedParts.delete(k);
+  });
+  if(restoreSolo && b.on!==false){
+    bindingItems(b).forEach(function(it){
+      if(it.type==="part")
+        state.selectedParts.add("m:"+it.unit.id+":"+it.idx);
+    });
+  }
+  state.expandedTableParts.delete("b"+b.id);
+}
 $("bindingList").addEventListener("click",function(ev){
   var et = ev.target.closest("[data-emerald-toggle]");
   if(et){
     var eb = emeraldBinding(), ebook = emeraldUnit(EMERALD_EBOOK);
     if(eb && ebook){
-      if(eb.members.indexOf(ebook.id)>=0){
+      if(bindingHasUnit(eb, ebook.id)){
         // 移出电子系列丛书：恢复两刊绑定，电子丛书保留勾选、作为单独单位呈现
-        eb.members = eb.members.filter(function(m){ return m!==ebook.id; });
+        eb.items = eb.items.filter(function(k){ return k!=="u:"+ebook.id; });
         state.selectedParts.delete("b:"+eb.id+":"+ebook.id);
         state.selected.add(ebook.id);
       } else if(!boundBindingOf(ebook.id)){
         // 加入电子系列丛书：变为 Emerald 全部，成员全部勾选计入以便总值完整呈现
-        eb.members.push(ebook.id);
-        eb.members.forEach(function(id){ state.selected.add(id); });
+        eb.items.push("u:"+ebook.id);
+        eb.on = true;
+        bindingItems(eb).forEach(function(it){
+          if(it.type==="unit") state.selected.add(it.unit.id);
+        });
       }
       syncEmeraldBindingName(eb);
       manualSelectionChange(); renderAll();
@@ -1581,31 +1881,23 @@ $("bindingList").addEventListener("click",function(ev){
   }
   var del = ev.target.closest("[data-del-binding]");
   if(del){
-    var id=+del.dataset.delBinding;
-    state.bindings = state.bindings.filter(function(b){return b.id!==id;});
-    state.selectedParts.forEach(function(k){
-      if(k.indexOf("b:"+id+":")===0) state.selectedParts.delete(k);
-    });
-    state.expandedTableParts.delete("b"+id);
-    renderAll(); return;
+    var db = state.bindings.filter(function(x){ return x.id===+del.dataset.delBinding; })[0];
+    if(db) deleteBinding(db, true);
+    manualSelectionChange(); renderAll(); return;
   }
-  var rm = ev.target.closest("[data-remove-member]");
+  var rm = ev.target.closest("[data-remove-item]");
   if(rm){
-    var parts=rm.dataset.removeMember.split(":");
-    var b=state.bindings.filter(function(x){return x.id===+parts[0];})[0];
+    var seg = rm.dataset.removeItem.split("|");
+    var b = state.bindings.filter(function(x){ return x.id===+seg[0]; })[0];
     if(b){
-      b.members = b.members.filter(function(m){return m!==+parts[1];});
-      state.selectedParts.delete("b:"+b.id+":"+parts[1]);
+      var removed = resolveItem(seg[1]);
+      b.items = b.items.filter(function(k){ return k!==seg[1]; });
+      if(removed && removed.type==="unit")
+        state.selectedParts.delete("b:"+b.id+":"+removed.unit.id);
       syncEmeraldBindingName(b);
-      if(b.members.length<2){
-        state.bindings = state.bindings.filter(function(x){return x.id!==b.id;});
-        state.selectedParts.forEach(function(k){
-          if(k.indexOf("b:"+b.id+":")===0) state.selectedParts.delete(k);
-        });
-        state.expandedTableParts.delete("b"+b.id);
-      }
+      if(b.items.length<2) deleteBinding(b, true);
     }
-    renderAll(); return;
+    manualSelectionChange(); renderAll(); return;
   }
   var add = ev.target.closest("[data-add-member]");
   if(add){
@@ -1613,15 +1905,34 @@ $("bindingList").addEventListener("click",function(ev){
     var sel=document.querySelector('[data-add-select="'+bid+'"]');
     var b2=state.bindings.filter(function(x){return x.id===bid;})[0];
     if(b2 && sel && sel.value!==""){
-      var uid=+sel.value;
-      if(b2.members.indexOf(uid)<0) b2.members.push(uid);
-      state.selected.add(uid);
-      syncEmeraldBindingName(b2);
+      var it2 = resolveItem(sel.value);
+      if(it2 && itemBindable(it2) && b2.items.indexOf(it2.key)<0){
+        b2.items.push(it2.key);
+        b2.on = true;
+        state.bindPicks.delete(it2.key);
+        if(it2.type==="unit") state.selected.add(it2.unit.id);
+        else state.selectedParts.delete("m:"+it2.unit.id+":"+it2.idx);
+        syncEmeraldBindingName(b2);
+      }
     }
-    renderAll(); return;
+    manualSelectionChange(); renderAll(); return;
   }
 });
 $("bindingList").addEventListener("change",function(ev){
+  var onBox = ev.target.closest("[data-binding-on]");
+  if(onBox){
+    var ob = state.bindings.filter(function(x){ return x.id===+onBox.dataset.bindingOn; })[0];
+    if(ob){
+      ob.on = onBox.checked;
+      bindingItems(ob).forEach(function(it){
+        if(it.type!=="unit") return;
+        if(onBox.checked) state.selected.add(it.unit.id);
+        else state.selected.delete(it.unit.id);
+      });
+      manualSelectionChange(); renderAll();
+    }
+    return;
+  }
   var solo = ev.target.closest("[data-solo-part]");
   if(solo){ togglePart(solo.dataset.soloPart, solo.checked); return; }
   var rn = ev.target.closest("[data-rename]");
@@ -1638,7 +1949,8 @@ $("bindingList").addEventListener("change",function(ev){
 
 $("emeraldPreset").addEventListener("click",function(ev){
   if(!ev.target.closest("[data-emerald-restore]")) return;
-  if(createEmeraldBinding(true)){ manualSelectionChange(); renderAll(); }
+  var eb2 = createEmeraldBinding(true);
+  if(eb2){ eb2.on = true; manualSelectionChange(); renderAll(); }
 });
 
 /* chart controls */
@@ -1698,17 +2010,20 @@ $("exportCsv").addEventListener("click",function(){
       e.y[2]==null?"—":(e.y[2]/TOTALS[2]*100).toFixed(2)+"%",
       (e.y[2]==null||!selTotal2026)?"—":(e.y[2]/selTotal2026*100).toFixed(1)+"%",
       gtext(e,1,2),gtext(e,0,2),
-      e.kind==="binding" ? e.units.map(function(u){return u.name;}).join("；")
+      e.kind==="binding" ? bindingItems(e.binding).map(function(it){
+            return it.name + (it.type==="part" ? "（分项·属"+it.groupLabel+"）" : "");
+          }).join("；")
         : (e.kind==="part" ? ("分项 · 属"+e.partOf
-            +(e.part.countedInAggregate?"":"；已含于合并总值，汇总不重复计入"))
+            +(e.part.boundIn?"；已再绑定为「"+e.part.boundIn+"」":"")
+            +(e.part.countedInAggregate?"":"；已含于合并/绑定总值，汇总不重复计入"))
         : (e.kind==="unit" ? missLabel(e.unit) : ""))]);
     // 明细表中已展开的分项行一并导出，标注占组比例
     var subItems=null, subGroupY=null, subLabel="";
     if(e.kind==="unit" && e.unit.merged && state.expandedTableParts.has("u"+e.unit.id)){
       subItems=memberParts(e.unit); subGroupY=e.unit.y; subLabel=groupShortName(e.unit);
     } else if(e.kind==="binding" && state.expandedTableParts.has("b"+e.binding.id)){
-      subItems=e.binding.members.map(function(id){return UNITS[id];}).filter(Boolean)
-        .map(function(u){return {name:u.name,y:u.y};});
+      subItems=bindingItems(e.binding)
+        .map(function(it){return {name:it.name,y:it.y};});
       subGroupY=bindingTotalY(e.binding); subLabel=e.binding.name;
     }
     if(subItems) subItems.forEach(function(it){
@@ -2186,11 +2501,12 @@ $("restoreData").addEventListener("click", function(){
   dataVersion = null;
   pendingUpload = null;
   state.selected = new Set(Array.from(state.selected).filter(function(id){ return id < UNITS.length; }));
+  state.bindPicks.clear();
   state.bindings = state.bindings.map(function(b){
-    b.members = b.members.filter(function(id){ return id < UNITS.length; });
+    b.items = (b.items||[]).filter(function(k){ return !!resolveItem(k); });
     syncEmeraldBindingName(b);
     return b;
-  }).filter(function(b){ return b.members.length >= 2; });
+  }).filter(function(b){ return b.items.length >= 2; });
   state.selectedParts = new Set(Array.from(state.selectedParts).filter(function(k){
     var p = k.split(":");
     if(p[0]==="m"){
@@ -2198,7 +2514,7 @@ $("restoreData").addEventListener("click", function(){
       return !!(u && u.memberData && u.memberData[+p[2]]);
     }
     return state.bindings.some(function(b){
-      return b.id===+p[1] && b.members.indexOf(+p[2])>=0;
+      return b.id===+p[1] && bindingHasUnit(b, +p[2]);
     });
   }));
   hidePop();
