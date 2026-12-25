@@ -119,6 +119,27 @@ input[type=checkbox]{width:19px;height:19px;flex:none;accent-color:var(--accent)
 .fold-head .fold-arrow{margin-left:auto;font-size:14px}
 .fold-body{padding:2px 4px 6px}
 .fold-body .unit-row{padding-left:8px}
+.parts-toggle{display:flex;align-items:center;gap:6px;margin:0 8px 6px 58px;background:none;border:0;
+  color:var(--accent);font-size:12.5px;font-weight:650;padding:2px 4px;min-height:32px;text-align:left}
+.parts-toggle:hover{text-decoration:underline}
+.parts-box{margin:0 8px 8px 58px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);
+  padding:4px 6px}
+.parts-box .parts-note{font-size:12px;color:var(--muted);padding:5px 6px 3px;line-height:1.55}
+.part-row{display:flex;align-items:flex-start;gap:8px;padding:6px;min-height:38px;cursor:pointer;border-radius:8px}
+.part-row:hover{background:var(--panel)}
+.part-row .p-main{flex:1;min-width:0}
+.part-row .p-name{font-size:13px;font-weight:600;overflow-wrap:anywhere}
+.part-row .p-vals{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.part-row .p-vals .miss-cell{font-weight:600}
+.part-row mark{background:transparent;color:var(--accent);font-weight:750;padding:0}
+.badge.part{background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent)}
+.solo-check{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;color:var(--accent);
+  font-weight:650;cursor:pointer;min-height:32px;white-space:nowrap}
+tr.part-sub td{background:var(--panel2);font-size:13px}
+tr.part-sub td:first-child{padding-left:26px}
+tr.part-sub .t-name{font-weight:600}
+.part-share{color:var(--muted);font-size:12px;white-space:nowrap}
+.parts-btn{margin-left:8px;vertical-align:1px}
 .unit-row.search-hit{background:var(--accent-soft)}
 .unit-row mark{background:transparent;color:var(--accent);font-weight:750;padding:0}
 .badge.new{background:var(--accent-soft);color:var(--up);border:1px solid var(--up)}
@@ -288,7 +309,7 @@ td summary{cursor:pointer;color:var(--bind);min-height:28px;display:flex;align-i
           <div class="bind-box">
             <div class="bind-title">绑定为一个单位</div>
             <p>勾选多个产品，绑定为一个单位比较。
-              <span class="info-icon" tabindex="0" role="button" aria-label="绑定说明" data-pop-title="绑定为一个单位" data-pop-body="同一数据商的多个产品可绑定成一个自定义单位参与比较：先勾选（可用上方搜索整组全选），再点绑定。绑定后成员不再单独重复计入；可建多个绑定单位互比，可增删成员、改名、解绑。绑定只在当前页面内保持，刷新后恢复默认预设。">ⓘ</span></p>
+              <span class="info-icon" tabindex="0" role="button" aria-label="绑定说明" data-pop-title="绑定为一个单位" data-pop-body="同一数据商的多个产品可绑定成一个自定义单位参与比较：先勾选（可用上方搜索整组全选），再点绑定。绑定后成员不再单独重复计入；绑定组可展开分项查看各成员三年值与占绑定总值比例，并可勾选「单独呈现」与绑定总值并列比较（汇总不重复计入）。可建多个绑定单位互比，可增删成员、改名、解绑。绑定只在当前页面内保持，刷新后恢复默认预设。">ⓘ</span></p>
             <button class="btn primary" id="bindBtn" disabled>绑定所选为一个单位</button>
             <div class="bind-form" id="bindForm" hidden>
               <input type="text" id="bindName" placeholder="自定义单位名称，如 Wiley（数据商）" aria-label="绑定单位名称">
@@ -363,9 +384,9 @@ td summary{cursor:pointer;color:var(--bind);min-height:28px;display:flex;align-i
         · 「—（无记录）」表示该年该单位不在册/无数据，是<b>数据空缺、不是 0</b>：图表在此断点不连线，汇总时不按 0 计入，涉及空缺的同比与「2026 较 2024」显示「不可比（数据空缺）」。打开「仅看三年均有记录的单位」可剔除进出影响（<span id="footCompleteCount">125</span> 个单位三年均有记录）。<br>
         · 占比分母为各年全部资产总量（<span id="footTotals">2024 年 294,934；2025 年 277,330；2026 年 236,045</span>）<span id="footDecNote">，2026 年 12 月截至 18 日，同比含未满月影响</span>。<br>
         · 文献大类＝整合平台＋出版平台＋单独订购期刊＋学位论文＋法律文献＋新闻报刊杂志＋历史/档案文献＋案例/行业报告；数值型大类＝数值型数据库＋单独预约终端＋试用数据库。其余类别（索引/引文/文献计量、文献管理工具、视频/学习培训、其他综合）不在两大类预设内。<br>
-        · 合并组（知网、EBSCO、BvD、SSCI+SCIE、WRDS、SAGE）已先汇总子入口再分类；子入口数随年份变化的合并组在明细中以 ⚠ 标注，跨年增幅含子入口进出影响。<br>
-        · 绑定单位三年值＝成员有记录年份求和；成员有年份空缺时，该年值旁标 ⚠，增幅照常计算但标注「受成员进出影响」。绑定只在当前页面内保持，刷新后恢复默认预设。<br>
-        · 上传更新数据：按 ID 与现有单位匹配（名称兜底）更新对应年份，合并组按既有成员规则对新数据重新汇总；新出现的数据库按名称关键词与现有类别规则归类，无法归类的进「其他综合」并标注待归类；原有但新数据中消失的保留并标无记录。上传文件<b>仅在本机浏览器解析处理，不外传</b>；解析失败不改动现有数据，可用「恢复内置数据」还原。更新年份限 2024–2026 三年窗口内。
+        · 合并组（知网、EBSCO、BvD、SSCI+SCIE、WRDS、SAGE）已先汇总子入口再分类；子入口数随年份变化的合并组在明细中以 ⚠ 标注，跨年增幅含子入口进出影响。左侧列表与明细表中每个合并组都可<b>展开分项</b>，逐个子入口显示 2024/2025/2026 点击量（空缺为「—无记录」）与占合并组比例；分项可单独勾选，与合并总值并列呈现于图表与明细，<b>汇总合计不重复计入</b>已含于合并总值的分项（合并组未选时，分项按自身值计入）。<br>
+        · 绑定单位三年值＝成员有记录年份求和；成员有年份空缺时，该年值旁标 ⚠，增幅照常计算但标注「受成员进出影响」。绑定组同样可展开分项查看各成员三年值与占绑定总值比例，并可勾选「单独呈现」与绑定总值并列比较，汇总不重复计入。绑定只在当前页面内保持，刷新后恢复默认预设。<br>
+        · 上传更新数据：按 ID 与现有单位匹配（名称兜底）更新对应年份，合并组按既有成员规则对新数据重新汇总，各子入口分项三年值同步重算；新出现的数据库按名称关键词与现有类别规则归类，无法归类的进「其他综合」并标注待归类；原有但新数据中消失的保留并标无记录。上传文件<b>仅在本机浏览器解析处理，不外传</b>；解析失败不改动现有数据，可用「恢复内置数据」还原。更新年份限 2024–2026 三年窗口内。
           </div>
         </details>
       </section>
@@ -374,7 +395,7 @@ td summary{cursor:pointer;color:var(--bind);min-height:28px;display:flex;align-i
 </div>
 
 <script>
-var DATA = {"units":[{"cat":"期刊/图书·整合平台","name":"知网（合并，子入口数随年份变化）","y":[119811,97990,72017],"present":[7,11,10],"merged":true,"members":["CNKI中国知网-中国年鉴网络出版总库","CNKI中国知网-中国期刊全文数据库","CNKI中国知网-中国经济社会大数据平台","CNKI知网AI学术研究助手","CNKI知网总库AI增强检索","CNKI中国知网-中国重要报纸全文数据库","知网研学","CNKI中国知网-中国引文数据库","CNKI中国知网-中国优秀博硕士学位论文全文数据库","CNKI知网AI知数","CNKI中国知网-总入口"]},{"cat":"数值型数据库","name":"CSMAR·国泰安数据服务中心","y":[27188,27693,31927],"present":[1,1,1]},{"cat":"期刊/图书·整合平台","name":"EBSCO（合并，子入口数随年份变化）","y":[13757,9840,9556],"present":[25,25,26],"merged":true,"members":["EBSCO Applied Science & Technology Source·应用科学与技术全文库","EBSCO美国地区商业新闻数据库","EBSCO SPORTDiscus with Full Text·运动科学与康复医学全文库","EBSCO Political Science Complete·政治科学全文库","EBSCO Academic Source Complete·全学科学术全文数据库ASC","EBSCO Historical Abstracts with Full Text·世界历史全文库","EBSCO Central & Eastern European Academic Source·中东欧期刊全文库","EBSCO Art & Architecture Source·艺术全文库","EBSCO  Arab World Research Source·阿拉伯世界研究全文库","Entrepreneur (EBSCO)","EBSCO Library & Information Science Source·图书馆学、信息学全文库","Library, Information Science & Technology Abstracts (LISTA)  from EBSCO","EBSCO Environment Complete·环境与生态学全文库","Forbes (EBSCO)","EBSCO Energy & Power Source·国际能源与动力全文库","Time Magazine (EBSCO)","Fortune (EBSCO)","EBSCO Business Source Complete·财经类学术全文数据库","Bloomberg Businesweek (EBSCO)","EBSCO Multimedia","EBSCO Humanities Source·人文学全文库","EBSCO Business Book Summaries·商业书籍评论及精华概述数据库","EBSCO Literary Reference Center Plus·英美文学参考资源中心","Harvard Business Review (EBSCO)","EBSCO Engineering Source·工程学全文库","EconLit with Full Text· 美国经济学会全文数据库 (via EBSCO)","EBSCO BSI for Business Source Complete","EBSCO SocINDEX with Full Text·社会学专业全文库"]},{"cat":"索引/引文/文献计量","name":"Scopus","y":[7401,13565,7260],"present":[1,1,1]},{"cat":"数值型数据库","name":"BvD系列数据库（合并，子入口数随年份变化）","y":[4210,1815,7143],"present":[3,4,4],"merged":true,"members":["BankFocus·全球银行与金融机构分析库","Orbis ASIA PACIFIC·亚太企业数据库","Orbis全球企业数据库","Orbis M&A·全球并购交易分析库（formerly known as: Zephyr·全球并购交易分析库）"]},{"cat":"索引/引文/文献计量","name":"SSCI + SCIE（合并，子入口数随年份变化）","y":[9369,15039,7141],"present":[2,2,2],"merged":true,"members":["Science Citation Index Expanded (SCIE)","Social Science Citation Index (SSCI)"]},{"cat":"数值型数据库","name":"CEIC·中国经济数据库","y":[6345,6307,5140],"present":[1,1,1]},{"cat":"期刊/图书·出版平台","name":"ScienceDirect","y":[4233,4769,4751],"present":[1,1,1]},{"cat":"单独预约终端","name":"Wind终端","y":[4529,4861,4623],"present":[1,1,1]},{"cat":"法律文献","name":"北大法律信息网","y":[6164,5338,4391],"present":[1,1,1]},{"cat":"期刊/图书·整合平台","name":"BLyun·百链云图书馆","y":[4689,4248,4138],"present":[1,1,1]},{"cat":"学位论文","name":"SUFE Dissertation Database·上海财经大学学位论文数据库","y":[3435,3376,4125],"present":[1,1,1]},{"cat":"数值型数据库","name":"EPS全球统计数据/分析平台","y":[4078,3399,3612],"present":[1,1,1]},{"cat":"数值型数据库","name":"RESSET 锐思数据库","y":[2349,2522,3116],"present":[1,1,1]},{"cat":"数值型数据库","name":"WRDS（合并，子入口数随年份变化）","y":[4614,4282,2933],"present":[7,7,7],"merged":true,"members":["CRSP (via: WRDS)","I/B/E/S（via: WRDS）","ESG package（via: WRDS）","DealScan (via: WRDS)","WRDS","Compustat (via: WRDS)","Ratings Xpress·标准普尔评级数据（via: WRDS）"]},{"cat":"法律文献","name":"Lexis Advance全球法律数据库","y":[2877,2289,2486],"present":[1,1,1]},{"cat":"期刊/图书·整合平台","name":"Duxiu·读秀知识库","y":[3119,2549,1848],"present":[1,1,1]},{"cat":"期刊/图书·整合平台","name":"JSTOR电子期刊全文过刊库","y":[1303,1523,1806],"present":[1,1,1]},{"cat":"期刊/图书·出版平台","name":"Wiley Online Library电子期刊全文库","y":[1657,1673,1793],"present":[1,1,1]},{"cat":"法律文献","name":"HeinOnline Law Journal Library","y":[2357,1975,1716],"present":[1,1,1]},{"cat":"期刊/图书·整合平台","name":"ProQuest系列电子期刊报纸数据库(总入口)","y":[1772,1629,1605],"present":[1,1,1]},{"cat":"期刊/图书·整合平台","name":"CX Discovery·藏往知来资源发现平台(Also as: 超星发现系统)","y":[1408,1183,1535],"present":[1,1,1]},{"cat":"单独预约终端","name":"Bloomberg Terminal 彭博终端","y":[2429,2556,1529],"present":[1,1,1]},{"cat":"期刊/图书·整合平台","name":"WANFANG DATA中国学术期刊数据库（万方）","y":[2554,2547,1505],"present":[1,1,1]},{"cat":"期刊/图书·出版平台","name":"党政图书馆(also as: 中国共产党思想理论资源数据库)","y":[921,1194,1386],"present":[1,1,1]},{"cat":"期刊/图书·出版平台","name":"Springer Link","y":[2030,1470,1376],"present":[1,1,1]},{"cat":"法律文献","name":"Westlaw Classic","y":[2761,2263,1264],"present":[1,1,1]},{"cat":"期刊/图书·整合平台","name":"VIP维普中文期刊数据库","y":[1737,1800,1214],"present":[1,1,1]},{"cat":"其他综合","name":"Aminer AI","y":[null,1023,1192],"present":[0,1,1]},{"cat":"期刊/图书·整合平台","name":"ProQuest ABI/INFORM","y":[1755,1621,1182],"present":[1,1,1]},{"cat":"数值型数据库","name":"中经网统计数据库","y":[2260,2163,1137],"present":[1,1,1]},{"cat":"期刊/图书·出版平台","name":"SAGE（合并，子入口数随年份变化）","y":[528,824,1132],"present":[2,2,2],"merged":true,"members":["SAGE现刊数据库（人文社科子库）","SAGE回溯期刊数据库"]},{"cat":"试用数据库","name":"Qiyan 企研·社科大数据平台","y":[763,423,1106],"present":[1,1,1]},{"cat":"文献管理工具","name":"NoteExpress","y":[290,3030,1071],"present":[1,1,1]},{"cat":"索引/引文/文献计量","name":"MathSciNet","y":[248,657,1053],"present":[1,1,1]},{"cat":"其他综合","name":"Scopus AI","y":[null,10,1012],"present":[0,1,1]},{"cat":"新闻报刊杂志","name":"WiseSearch·慧科新闻搜索","y":[718,1075,986],"present":[1,1,1]},{"cat":"索引/引文/文献计量","name":"CSSCI·中文社会科学引文索引","y":[1104,973,974],"present":[1,1,1]},{"cat":"其他综合","name":"CAIXIN 财新数据通","y":[null,null,925],"present":[0,0,1]},{"cat":"期刊/图书·整合平台","name":"JSTOR电子图书","y":[691,789,845],"present":[1,1,1]},{"cat":"单独订购期刊","name":"Management Science (individually subscribed journal, via EBSCO)","y":[586,553,845],"present":[1,1,1]},{"cat":"索引/引文/文献计量","name":"Academic Resource Map 学术资源地图","y":[null,null,841],"present":[0,0,1]},{"cat":"期刊/图书·出版平台","name":"Taylor & Francis期刊数据库（人文社科）","y":[638,736,813],"present":[1,1,1]},{"cat":"法律文献","name":"IBFD Tax Research Platform","y":[652,953,807],"present":[1,1,1]},{"cat":"单独订购期刊","name":"AEA Journals. (American Economic Association) (individually subscribed journal)","y":[null,null,776],"present":[0,0,1]},{"cat":"历史/档案文献","name":"CADAL·大学数字图书馆国际合作计划","y":[2189,1691,752],"present":[1,1,1]},{"cat":"数值型数据库","name":"EMIS 全球新兴市场商业资讯数据库","y":[1176,1451,708],"present":[1,1,1]},{"cat":"学位论文","name":"WANFANG DATA中国学位论文全文数据库（万方）","y":[1115,1158,696],"present":[1,1,1]},{"cat":"期刊/图书·整合平台","name":"airiti Library· 华艺学术文献数据库（人文社科）","y":[1119,842,694],"present":[1,1,1]},{"cat":"法律文献","name":"Kluwer Global Tax Research Integrator · 威科全球税务研究信息库","y":[125,672,686],"present":[1,1,1]},{"cat":"索引/引文/文献计量","name":"ProQuest Dissertations & Theses Global","y":[943,876,674],"present":[1,1,1]},{"cat":"数值型数据库","name":"国务院发展研究中心信息网（国研网）","y":[1260,1119,667],"present":[1,1,1]},{"cat":"法律文献","name":"法信","y":[1192,1072,648],"present":[1,1,1]},{"cat":"法律文献","name":"Kluwer·威科先行财税数据库","y":[1074,1006,633],"present":[1,1,1]},{"cat":"期刊/图书·出版平台","name":"Cambridge Core·剑桥学术期刊人文与社科学科合集","y":[818,803,610],"present":[1,1,1]},{"cat":"期刊/图书·出版平台","name":"Oxford Academic Journals·牛津学术期刊数据库","y":[518,346,596],"present":[1,1,1]},{"cat":"数值型数据库","name":"Capital IQ","y":[916,776,580],"present":[1,1,1]},{"cat":"新闻报刊杂志","name":"Financial Times (ProQuest)","y":[678,374,566],"present":[1,1,1]},{"cat":"期刊/图书·整合平台","name":"超星数字图书馆","y":[1086,679,543],"present":[1,1,1]},{"cat":"法律文献","name":"Alpha智能法律操作系统","y":[null,12,534],"present":[0,1,1]},{"cat":"期刊/图书·出版平台","name":"IEEE Electronic Library (IEL)","y":[80,277,521],"present":[1,1,1]},{"cat":"新闻报刊杂志","name":"The Economist 图文版 (ProQuest)","y":[6,351,513],"present":[1,1,1]},{"cat":"期刊/图书·整合平台","name":"中国近代期刊全文数据库（1816-1949）","y":[null,1,512],"present":[0,1,1]},{"cat":"法律文献","name":"Kluwer Arbitration·威科国际商事与投资仲裁数据库","y":[498,645,491],"present":[1,1,1]},{"cat":"数值型数据库","name":"National Data·国家数据","y":[1216,961,483],"present":[1,1,1]},{"cat":"期刊/图书·出版平台","name":"Wiley电子图书数据库","y":[null,122,469],"present":[0,1,1]},{"cat":"学位论文","name":"ProQuest硕博士学位论文全文数据库","y":[690,490,458],"present":[1,1,1]},{"cat":"历史/档案文献","name":"晚清及民国期刊篇名数据库","y":[454,442,445],"present":[1,1,1]},{"cat":"期刊/图书·出版平台","name":"Emerald回溯期刊全文数据库","y":[374,374,431],"present":[1,1,1]},{"cat":"新闻报刊杂志","name":"Wall Street Journal (ProQuest)","y":[289,305,427],"present":[1,1,1]},{"cat":"索引/引文/文献计量","name":"Journal Citation Reports","y":[403,349,421],"present":[1,1,1]},{"cat":"法律文献","name":"Lexis.China律商网","y":[686,667,389],"present":[1,1,1]},{"cat":"数值型数据库","name":"THE World Bank·World Development Indicators (WDI)丨DataBank","y":[443,799,385],"present":[1,1,1]},{"cat":"单独预约终端","name":"FactSet","y":[466,475,369],"present":[1,1,1]},{"cat":"历史/档案文献","name":"中国近代图书全文数据库（1840-1949）","y":[448,575,361],"present":[1,1,1]},{"cat":"期刊/图书·出版平台","name":"ACM Digital Library","y":[1106,1155,346],"present":[1,1,1]},{"cat":"法律文献","name":"月旦知识库","y":[172,13,344],"present":[1,1,1]},{"cat":"索引/引文/文献计量","name":"OCLC WorldCat dissertations and theses · OCLC全球硕博士论文数据库","y":[null,73,313],"present":[0,1,1]},{"cat":"期刊/图书·出版平台","name":"AMS Journals","y":[317,371,299],"present":[1,1,1]},{"cat":"期刊/图书·出版平台","name":"PiShu·皮书数据库","y":[659,590,276],"present":[1,1,1]},{"cat":"其他综合","name":"CAIXIN Global 财新数据通（英文版）","y":[null,null,252],"present":[0,0,1]},{"cat":"数值型数据库","name":"中经网产业数据库","y":[716,575,251],"present":[1,1,1]},{"cat":"期刊/图书·出版平台","name":"Taylor & Francis电子书数据库","y":[216,168,246],"present":[1,1,1]},{"cat":"单独预约终端","name":"中指数据库应用系统","y":[410,334,245],"present":[1,1,1]},{"cat":"期刊/图书·整合平台","name":"人大复印资料全文数据库","y":[326,414,230],"present":[1,1,1]},{"cat":"期刊/图书·出版平台","name":"Oxford Scholarship Online·牛津学术专著在线","y":[220,147,228],"present":[1,1,1]},{"cat":"期刊/图书·出版平台","name":"中国社会科学文库","y":[139,111,224],"present":[1,1,1]},{"cat":"法律文献","name":"Jus Mundi","y":[null,109,205],"present":[0,1,1]},{"cat":"期刊/图书·出版平台","name":"Emerald管理学期刊数据库","y":[209,204,200],"present":[1,1,1]},{"cat":"法律文献","name":"Kluwer Intellectual Property Law · 威科国际知识产权法律与实务数据库","y":[142,185,200],"present":[1,1,1]},{"cat":"数值型数据库","name":"巨灵财经资讯系统","y":[203,201,183],"present":[1,1,1]},{"cat":"期刊/图书·出版平台","name":"Emerald电子系列丛书","y":[251,173,179],"present":[1,1,1]},{"cat":"索引/引文/文献计量","name":"InCites","y":[325,390,178],"present":[1,1,1]},{"cat":"期刊/图书·整合平台","name":"ProQuest Ebook Central (formly: MyiLibrary)","y":[162,125,177],"present":[1,1,1]},{"cat":"历史/档案文献","name":"大成老旧刊全文数据库","y":[289,65,177],"present":[1,1,1]},{"cat":"其他综合","name":"IBFD（全库）","y":[null,null,173],"present":[0,0,1]},{"cat":"其他综合","name":"AI素养与技能提升数据库","y":[null,179,170],"present":[0,1,1]},{"cat":"案例/行业报告","name":"ProQuest Business Market Research Collection","y":[406,387,169],"present":[1,1,1]},{"cat":"单独订购期刊","name":"Marketing Science (individually subscribed journal, via EBSCO)","y":[128,112,159],"present":[1,1,1]},{"cat":"期刊/图书·整合平台","name":"De Gruyter","y":[null,null,159],"present":[0,0,1]},{"cat":"新闻报刊杂志","name":"The Economist Online (ProQuest)","y":[483,276,158],"present":[1,1,1]},{"cat":"文献管理工具","name":"NoteExpress Web·青提学术","y":[131,476,153],"present":[1,1,1]},{"cat":"索引/引文/文献计量","name":"Essential Science Indicators","y":[85,146,152],"present":[1,1,1]},{"cat":"期刊/图书·整合平台","name":"汇云书舍 (also as: 京东读书专业版)","y":[230,204,149],"present":[1,1,1]},{"cat":"单独订购期刊","name":"Operations Research (individually subscribed journal)","y":[140,105,147],"present":[1,1,1]},{"cat":"文献管理工具","name":"EndNote","y":[231,335,144],"present":[1,1,1]},{"cat":"期刊/图书·出版平台","name":"SIAM Digital Library","y":[108,123,128],"present":[1,1,1]},{"cat":"期刊/图书·出版平台","name":"Frontiers·《前沿》系列期刊","y":[149,140,128],"present":[1,1,1]},{"cat":"期刊/图书·整合平台","name":"CNPeReading·易阅通数字平台","y":[29,null,128],"present":[1,0,1]},{"cat":"视频/学习培训","name":"新东方多媒体学习库","y":[249,180,127],"present":[1,1,1]},{"cat":"期刊/图书·整合平台","name":"World Scientific (EBA模式)","y":[null,92,111],"present":[0,1,1]},{"cat":"期刊/图书·整合平台","name":"书香校园电子书数据库","y":[185,125,109],"present":[1,1,1]},{"cat":"其他综合","name":"尚古汇典·古籍数字服务平台","y":[null,null,106],"present":[0,0,1]},{"cat":"法律文献","name":"北大法意教育频道","y":[257,219,98],"present":[1,1,1]},{"cat":"视频/学习培训","name":"新东方互动口语平台","y":[182,132,97],"present":[1,1,1]},{"cat":"期刊/图书·整合平台","name":"OCLC FirstSearch Service","y":[224,82,96],"present":[1,1,1]},{"cat":"期刊/图书·出版平台","name":"IMF eLibrary","y":[226,270,88],"present":[1,1,1]},{"cat":"其他综合","name":"Morningstar Direct · 晨星","y":[null,119,86],"present":[0,1,1]},{"cat":"期刊/图书·整合平台","name":"Keledge 可知","y":[184,135,85],"present":[1,1,1]},{"cat":"数值型数据库","name":"OECD iLibrary","y":[172,146,84],"present":[1,1,1]},{"cat":"单独预约终端","name":"聚源金融终端","y":[184,244,84],"present":[1,1,1]},{"cat":"期刊/图书·整合平台","name":"Itext（爱教材）外文电子书","y":[138,95,81],"present":[1,1,1]},{"cat":"其他综合","name":"Beck-Online德文法律数据库","y":[null,null,81],"present":[0,0,1]},{"cat":"期刊/图书·整合平台","name":"Project Muse","y":[71,87,79],"present":[1,1,1]},{"cat":"期刊/图书·出版平台","name":"中国社会科学年鉴数据库","y":[8,2,79],"present":[1,1,1]},{"cat":"其他综合","name":"科应全球创新数据平台","y":[null,30,79],"present":[0,1,1]},{"cat":"期刊/图书·整合平台","name":"爱学术外文原版电子书集成平台（EBA模式）","y":[null,59,78],"present":[0,1,1]},{"cat":"学位论文","name":"国家图书馆博士学位论文数据库","y":[125,106,77],"present":[1,1,1]},{"cat":"视频/学习培训","name":"MET世界语言学习馆","y":[null,null,76],"present":[0,0,1]},{"cat":"期刊/图书·出版平台","name":"Oxford Scholarship Online·牛津学术专著数据库（爱学术平台）","y":[70,73,75],"present":[1,1,1]},{"cat":"数值型数据库","name":"OECD.Stat","y":[218,202,74],"present":[1,1,1]},{"cat":"其他综合","name":"国家自然科学基金基础研究知识库","y":[82,63,72],"present":[1,1,1]},{"cat":"期刊/图书·出版平台","name":"THE World Bank·eLibrary","y":[105,123,69],"present":[1,1,1]},{"cat":"索引/引文/文献计量","name":"Linguistics and Language Behavior Abstracts(LLBA, from: ProQuest)","y":[79,59,65],"present":[1,1,1]},{"cat":"数值型数据库","name":"THE World Bank·Global Economic Monitor (GEM) 丨DataBank","y":[196,166,63],"present":[1,1,1]},{"cat":"其他综合","name":"籍合网","y":[null,null,61],"present":[0,0,1]},{"cat":"数值型数据库","name":"Hoover’s Company Records (ProQuest)","y":[98,78,58],"present":[1,1,1]},{"cat":"视频/学习培训","name":"51CTO学堂","y":[183,93,57],"present":[1,1,1]},{"cat":"其他综合","name":"经济学教研资源系统","y":[88,76,55],"present":[1,1,1]},{"cat":"视频/学习培训","name":"WANFANG DATA万方视频","y":[78,85,52],"present":[1,1,1]},{"cat":"历史/档案文献","name":"Proquest Historical Newspapers: Chinese Newspapers Collection (1832-1953)","y":[182,101,51],"present":[1,1,1]},{"cat":"其他综合","name":"问天AI研究助手","y":[null,121,49],"present":[0,1,1]},{"cat":"历史/档案文献","name":"尚古汇典·汇编文献数据库·文渊阁四库全书","y":[null,null,45],"present":[0,0,1]},{"cat":"单独订购期刊","name":"Contemporary Literature (individually subscribed journal)","y":[66,39,42],"present":[1,1,1]},{"cat":"视频/学习培训","name":"新东方掌上学习平台","y":[126,93,41],"present":[1,1,1]},{"cat":"期刊/图书·整合平台","name":"博看AI书苑","y":[null,null,41],"present":[0,0,1]},{"cat":"新闻报刊杂志","name":"中国近代报刊数据库","y":[422,null,40],"present":[1,0,1]},{"cat":"其他综合","name":"Cengage Teaching Resource Center学科资源中心(TRC)","y":[null,83,36],"present":[0,1,1]},{"cat":"其他综合","name":"创新树-LiteracyAI","y":[null,34,35],"present":[0,1,1]},{"cat":"单独订购期刊","name":"Journal of Religion, The. (Online Ed.) (individually subscribed journal)","y":[null,null,32],"present":[0,0,1]},{"cat":"其他综合","name":"中国百科网","y":[null,null,31],"present":[0,0,1]},{"cat":"单独订购期刊","name":"Journal of Fixed Income. (Online Ed.) (individually subscribed journal)","y":[null,null,30],"present":[0,0,1]},{"cat":"单独订购期刊","name":"Land Economics (individually subscribed journal)","y":[35,35,28],"present":[1,1,1]},{"cat":"数值型数据库","name":"THE World Bank·International Debt Statistics (IDS, former known as: GDF)丨DataBank","y":[92,74,27],"present":[1,1,1]},{"cat":"单独订购期刊","name":"Journal of Credit Risk, The. (Online Ed.) (individually subscribed journal)","y":[null,null,26],"present":[0,0,1]},{"cat":"其他综合","name":"执中 · ZERONE SaaS平台","y":[null,null,25],"present":[0,0,1]},{"cat":"期刊/图书·整合平台","name":"畅想之星随书资源数据库","y":[53,36,24],"present":[1,1,1]},{"cat":"单独订购期刊","name":"Journal of Risk, The. (Online Only) (individually subscribed journal)","y":[null,null,20],"present":[0,0,1]},{"cat":"其他综合","name":"创新树-全球创新知识平台","y":[null,5,19],"present":[0,1,1]},{"cat":"单独订购期刊","name":"Philosophical Review (individually subscribed journal)","y":[null,null,19],"present":[0,0,1]},{"cat":"单独订购期刊","name":"Journal of Human Resources (individually subscribed journal)","y":[55,61,17],"present":[1,1,1]},{"cat":"其他综合","name":"Scite","y":[null,136,17],"present":[0,1,1]},{"cat":"历史/档案文献","name":"四库全编数据库","y":[147,null,11],"present":[1,0,1]},{"cat":"单独订购期刊","name":"New Left Review. (Online Ed.) (individually subscribed journal)","y":[null,null,10],"present":[0,0,1]},{"cat":"视频/学习培训","name":"高校信息素养教育数据库","y":[null,32,9],"present":[0,1,1]},{"cat":"历史/档案文献","name":"世界经典美术作品库","y":[76,null,8],"present":[1,0,1]},{"cat":"期刊/图书·整合平台","name":"民国图书库","y":[175,null,8],"present":[1,0,1]},{"cat":"历史/档案文献","name":"域外汉籍数据库","y":[68,38,7],"present":[1,1,1]},{"cat":"期刊/图书·整合平台","name":"红色文献数据库","y":[83,null,7],"present":[1,0,1]},{"cat":"单独订购期刊","name":"International Philosophical Quarterly. (Online Ed.) (individually subscribed journal)","y":[null,null,7],"present":[0,0,1]},{"cat":"其他综合","name":"古地图数据库","y":[92,null,6],"present":[1,0,1]},{"cat":"视频/学习培训","name":"睿则恩电影资料库","y":[69,null,6],"present":[1,0,1]},{"cat":"其他综合","name":"睿则恩音乐作品库","y":[32,null,3],"present":[1,0,1]},{"cat":"期刊/图书·整合平台","name":"精品画报数据库","y":[26,null,1],"present":[1,0,1]},{"cat":"其他综合","name":"中共党史期刊数据库","y":[75,30,null],"present":[1,1,0]},{"cat":"其他综合","name":"新华日报 1938-1947（域外汉籍数据库）","y":[41,null,null],"present":[1,0,0]},{"cat":"其他综合","name":"申报（域外汉籍数据库）","y":[100,null,null],"present":[1,0,0]},{"cat":"其他综合","name":"爱迪科森职业全能培训库","y":[47,1,null],"present":[1,1,0]},{"cat":"其他综合","name":"爱迪科森网上报告厅","y":[25,1,null],"present":[1,1,0]},{"cat":"其他综合","name":"50lessons（世界商业领袖资料库）","y":[55,23,null],"present":[1,1,0]},{"cat":"其他综合","name":"Economist Intelligence Unit ViewsWire (ProQuest)","y":[182,127,null],"present":[1,1,0]},{"cat":"其他综合","name":"KUKE·库客音乐","y":[39,null,null],"present":[1,0,0]},{"cat":"其他综合","name":"税签网","y":[87,1,null],"present":[1,1,0]},{"cat":"其他综合","name":"中国专业学位案例中心","y":[163,55,null],"present":[1,1,0]},{"cat":"其他综合","name":"中国近代期刊全文数据库（1833-1949）/中国近代报纸全文数据库（1850-1951）","y":[169,null,null],"present":[1,0,0]},{"cat":"其他综合","name":"TVMVDB权威资讯教研智库（经济资讯教研库）","y":[52,2,null],"present":[1,1,0]},{"cat":"其他综合","name":"TVMVDB权威资讯教研智库（综合库）","y":[49,1,null],"present":[1,1,0]},{"cat":"其他综合","name":"TVMVDB权威资讯教研智库（法学资讯教研库）","y":[80,3,null],"present":[1,1,0]},{"cat":"其他综合","name":"域外藏中国方志数据库","y":[57,null,null],"present":[1,0,0]},{"cat":"其他综合","name":"近代教材库","y":[113,null,null],"present":[1,0,0]},{"cat":"其他综合","name":"Kluwer CCH Answerconnect","y":[31,null,null],"present":[1,0,0]},{"cat":"其他综合","name":"中国基本古籍库","y":[139,null,null],"present":[1,0,0]},{"cat":"其他综合","name":"中经网企业数据库","y":[187,null,null],"present":[1,0,0]},{"cat":"其他综合","name":"ChatLibrary AI智能服务平台","y":[123,null,null],"present":[1,0,0]},{"cat":"其他综合","name":"新时代中国特色社会主义思想政治课程数据库","y":[86,null,null],"present":[1,0,0]},{"cat":"其他综合","name":"国信房地产信息网","y":[127,65,null],"present":[1,1,0]},{"cat":"其他综合","name":"药融云","y":[74,null,null],"present":[1,0,0]},{"cat":"其他综合","name":"World Scientific·世界科技电子书","y":[12,null,null],"present":[1,0,0]},{"cat":"其他综合","name":"SciVal","y":[18,null,null],"present":[1,0,0]},{"cat":"其他综合","name":"Web of Science研究助手（Web of Science Research Assistant）","y":[null,365,null],"present":[0,1,0]},{"cat":"其他综合","name":"ERS 学术资源地图AI版","y":[null,47,null],"present":[0,1,0]},{"cat":"其他综合","name":"森浦Qeubee终端","y":[null,34,null],"present":[0,1,0]},{"cat":"其他综合","name":"Practical Law·法律实务库","y":[null,38,null],"present":[0,1,0]},{"cat":"其他综合","name":"VIP维普“问问","y":[null,52,null],"present":[0,1,0]},{"cat":"其他综合","name":"Grammarly","y":[null,13,null],"present":[0,1,0]},{"cat":"其他综合","name":"诉答律智能体","y":[null,32,null],"present":[0,1,0]},{"cat":"其他综合","name":"中国近代期刊全文数据库/中国近代报纸全文数据库","y":[null,256,null],"present":[0,1,0]},{"cat":"其他综合","name":"Wiley Online Library电子期刊全文库-数学统计学科组","y":[null,10,null],"present":[0,1,0]},{"cat":"其他综合","name":"Engineering Village · EI","y":[null,24,null],"present":[0,1,0]},{"cat":"其他综合","name":"睿则恩视频","y":[28,null,null],"present":[1,0,0]}],"totals_all":[294934,277330,236045],"totals_common":[290775,272732,222039],"note":"全年1-12月，2026年12月截至18日；含三年进出全部单位，y为null表示该年无记录（数据空缺，非0）"};
+var DATA = {"units":[{"cat":"期刊/图书·整合平台","name":"知网（合并，子入口数随年份变化）","y":[119811,97990,72017],"present":[7,11,10],"merged":true,"members":["CNKI中国知网-中国年鉴网络出版总库","CNKI中国知网-中国期刊全文数据库","CNKI中国知网-中国经济社会大数据平台","CNKI知网AI学术研究助手","CNKI知网总库AI增强检索","CNKI中国知网-中国重要报纸全文数据库","知网研学","CNKI中国知网-中国引文数据库","CNKI中国知网-中国优秀博硕士学位论文全文数据库","CNKI知网AI知数","CNKI中国知网-总入口"],"memberData":[{"name":"CNKI中国知网-中国年鉴网络出版总库","y":[1399,985,638],"assetId":"30608048"},{"name":"CNKI中国知网-中国期刊全文数据库","y":[53606,38674,12845],"assetId":"8058182"},{"name":"CNKI中国知网-中国经济社会大数据平台","y":[2159,1580,1147],"assetId":"8058565"},{"name":"CNKI知网AI学术研究助手","y":[null,156,216],"assetId":"52337904"},{"name":"CNKI知网总库AI增强检索","y":[null,93,null],"assetId":"52337761"},{"name":"CNKI中国知网-中国重要报纸全文数据库","y":[351,395,249],"assetId":"47083859"},{"name":"知网研学","y":[null,50,232],"assetId":"52337906"},{"name":"CNKI中国知网-中国引文数据库","y":[1853,1498,1307],"assetId":"37650301"},{"name":"CNKI中国知网-中国优秀博硕士学位论文全文数据库","y":[29730,21511,5420],"assetId":"8058433"},{"name":"CNKI知网AI知数","y":[null,85,54],"assetId":"52337767"},{"name":"CNKI中国知网-总入口","y":[30713,32963,49909],"assetId":"51433016"}]},{"cat":"数值型数据库","name":"CSMAR·国泰安数据服务中心","y":[27188,27693,31927],"present":[1,1,1]},{"cat":"期刊/图书·整合平台","name":"EBSCO（合并，子入口数随年份变化）","y":[13757,9840,9556],"present":[25,25,26],"merged":true,"members":["EBSCO Applied Science & Technology Source·应用科学与技术全文库","EBSCO美国地区商业新闻数据库","EBSCO SPORTDiscus with Full Text·运动科学与康复医学全文库","EBSCO Political Science Complete·政治科学全文库","EBSCO Academic Source Complete·全学科学术全文数据库ASC","EBSCO Historical Abstracts with Full Text·世界历史全文库","EBSCO Central & Eastern European Academic Source·中东欧期刊全文库","EBSCO Art & Architecture Source·艺术全文库","EBSCO  Arab World Research Source·阿拉伯世界研究全文库","Entrepreneur (EBSCO)","EBSCO Library & Information Science Source·图书馆学、信息学全文库","Library, Information Science & Technology Abstracts (LISTA)  from EBSCO","EBSCO Environment Complete·环境与生态学全文库","Forbes (EBSCO)","EBSCO Energy & Power Source·国际能源与动力全文库","Time Magazine (EBSCO)","Fortune (EBSCO)","EBSCO Business Source Complete·财经类学术全文数据库","Bloomberg Businesweek (EBSCO)","EBSCO Multimedia","EBSCO Humanities Source·人文学全文库","EBSCO Business Book Summaries·商业书籍评论及精华概述数据库","EBSCO Literary Reference Center Plus·英美文学参考资源中心","Harvard Business Review (EBSCO)","EBSCO Engineering Source·工程学全文库","EconLit with Full Text· 美国经济学会全文数据库 (via EBSCO)","EBSCO BSI for Business Source Complete","EBSCO SocINDEX with Full Text·社会学专业全文库"],"memberData":[{"name":"EBSCO Applied Science & Technology Source·应用科学与技术全文库","y":[124,130,144],"assetId":"30483554"},{"name":"EBSCO美国地区商业新闻数据库","y":[94,68,42],"assetId":"47113456"},{"name":"EBSCO SPORTDiscus with Full Text·运动科学与康复医学全文库","y":[37,27,51],"assetId":"30483536"},{"name":"EBSCO Political Science Complete·政治科学全文库","y":[74,46,32],"assetId":"30483163"},{"name":"EBSCO Academic Source Complete·全学科学术全文数据库ASC","y":[4704,3561,2243],"assetId":"8058598"},{"name":"EBSCO Historical Abstracts with Full Text·世界历史全文库","y":[93,59,56],"assetId":"30483627"},{"name":"EBSCO Central & Eastern European Academic Source·中东欧期刊全文库","y":[25,32,15],"assetId":"30483667"},{"name":"EBSCO Art & Architecture Source·艺术全文库","y":[68,71,77],"assetId":"30481373"},{"name":"EBSCO  Arab World Research Source·阿拉伯世界研究全文库","y":[191,192,201],"assetId":"30483644"},{"name":"Entrepreneur (EBSCO)","y":[null,29,23],"assetId":"52610882"},{"name":"EBSCO Library & Information Science Source·图书馆学、信息学全文库","y":[46,51,89],"assetId":"30483589"},{"name":"Library, Information Science & Technology Abstracts (LISTA)  from EBSCO","y":[null,null,55],"assetId":"52744126"},{"name":"EBSCO Environment Complete·环境与生态学全文库","y":[133,72,68],"assetId":"30483580"},{"name":"Forbes (EBSCO)","y":[32,30,24],"assetId":"49937034"},{"name":"EBSCO Energy & Power Source·国际能源与动力全文库","y":[111,88,53],"assetId":"30483654"},{"name":"Time Magazine (EBSCO)","y":[87,null,null],"assetId":"37988354"},{"name":"Fortune (EBSCO)","y":[28,23,26],"assetId":"49937030"},{"name":"EBSCO Business Source Complete·财经类学术全文数据库","y":[3831,2786,2750],"assetId":"30381965"},{"name":"Bloomberg Businesweek (EBSCO)","y":[762,null,null],"assetId":"49937031"},{"name":"EBSCO Multimedia","y":[null,11,25],"assetId":"52610894"},{"name":"EBSCO Humanities Source·人文学全文库","y":[173,134,150],"assetId":"30423160"},{"name":"EBSCO Business Book Summaries·商业书籍评论及精华概述数据库","y":[121,91,104],"assetId":"30422982"},{"name":"EBSCO Literary Reference Center Plus·英美文学参考资源中心","y":[67,43,65],"assetId":"30481416"},{"name":"Harvard Business Review (EBSCO)","y":[514,392,729],"assetId":"32566614"},{"name":"EBSCO Engineering Source·工程学全文库","y":[35,52,53],"assetId":"30483665"},{"name":"EconLit with Full Text· 美国经济学会全文数据库 (via EBSCO)","y":[1406,997,1452],"assetId":"8058607"},{"name":"EBSCO BSI for Business Source Complete","y":[806,715,929],"assetId":"30608260"},{"name":"EBSCO SocINDEX with Full Text·社会学专业全文库","y":[195,140,100],"assetId":"30482766"}]},{"cat":"索引/引文/文献计量","name":"Scopus","y":[7401,13565,7260],"present":[1,1,1]},{"cat":"数值型数据库","name":"BvD系列数据库（合并，子入口数随年份变化）","y":[4210,1815,7143],"present":[3,4,4],"merged":true,"members":["BankFocus·全球银行与金融机构分析库","Orbis ASIA PACIFIC·亚太企业数据库","Orbis全球企业数据库","Orbis M&A·全球并购交易分析库（formerly known as: Zephyr·全球并购交易分析库）"],"memberData":[{"name":"BankFocus·全球银行与金融机构分析库","y":[2562,874,1213],"assetId":"8058560"},{"name":"Orbis ASIA PACIFIC·亚太企业数据库","y":[1192,25,776],"assetId":"8058572"},{"name":"Orbis全球企业数据库","y":[null,754,4521],"assetId":"52632886"},{"name":"Orbis M&A·全球并购交易分析库（formerly known as: Zephyr·全球并购交易分析库）","y":[456,162,633],"assetId":"30608031"}]},{"cat":"索引/引文/文献计量","name":"SSCI + SCIE（合并，子入口数随年份变化）","y":[9369,15039,7141],"present":[2,2,2],"merged":true,"members":["Science Citation Index Expanded (SCIE)","Social Science Citation Index (SSCI)"],"memberData":[{"name":"Science Citation Index Expanded (SCIE)","y":[2994,3361,2175],"assetId":"8058616"},{"name":"Social Science Citation Index (SSCI)","y":[6375,11678,4966],"assetId":"8058432"}]},{"cat":"数值型数据库","name":"CEIC·中国经济数据库","y":[6345,6307,5140],"present":[1,1,1]},{"cat":"期刊/图书·出版平台","name":"ScienceDirect","y":[4233,4769,4751],"present":[1,1,1]},{"cat":"单独预约终端","name":"Wind终端","y":[4529,4861,4623],"present":[1,1,1]},{"cat":"法律文献","name":"北大法律信息网","y":[6164,5338,4391],"present":[1,1,1]},{"cat":"期刊/图书·整合平台","name":"BLyun·百链云图书馆","y":[4689,4248,4138],"present":[1,1,1]},{"cat":"学位论文","name":"SUFE Dissertation Database·上海财经大学学位论文数据库","y":[3435,3376,4125],"present":[1,1,1]},{"cat":"数值型数据库","name":"EPS全球统计数据/分析平台","y":[4078,3399,3612],"present":[1,1,1]},{"cat":"数值型数据库","name":"RESSET 锐思数据库","y":[2349,2522,3116],"present":[1,1,1]},{"cat":"数值型数据库","name":"WRDS（合并，子入口数随年份变化）","y":[4614,4282,2933],"present":[7,7,7],"merged":true,"members":["CRSP (via: WRDS)","I/B/E/S（via: WRDS）","ESG package（via: WRDS）","DealScan (via: WRDS)","WRDS","Compustat (via: WRDS)","Ratings Xpress·标准普尔评级数据（via: WRDS）"],"memberData":[{"name":"CRSP (via: WRDS)","y":[289,244,126],"assetId":"31857727"},{"name":"I/B/E/S（via: WRDS）","y":[80,114,26],"assetId":"51640003"},{"name":"ESG package（via: WRDS）","y":[422,321,119],"assetId":"51640027"},{"name":"DealScan (via: WRDS)","y":[112,99,14],"assetId":"51639989"},{"name":"WRDS","y":[2406,2323,1967],"assetId":"8058559"},{"name":"Compustat (via: WRDS)","y":[1190,1084,615],"assetId":"31857732"},{"name":"Ratings Xpress·标准普尔评级数据（via: WRDS）","y":[115,97,66],"assetId":"48945722"}]},{"cat":"法律文献","name":"Lexis Advance全球法律数据库","y":[2877,2289,2486],"present":[1,1,1]},{"cat":"期刊/图书·整合平台","name":"Duxiu·读秀知识库","y":[3119,2549,1848],"present":[1,1,1]},{"cat":"期刊/图书·整合平台","name":"JSTOR电子期刊全文过刊库","y":[1303,1523,1806],"present":[1,1,1]},{"cat":"期刊/图书·出版平台","name":"Wiley Online Library电子期刊全文库","y":[1657,1673,1793],"present":[1,1,1]},{"cat":"法律文献","name":"HeinOnline Law Journal Library","y":[2357,1975,1716],"present":[1,1,1]},{"cat":"期刊/图书·整合平台","name":"ProQuest系列电子期刊报纸数据库(总入口)","y":[1772,1629,1605],"present":[1,1,1]},{"cat":"期刊/图书·整合平台","name":"CX Discovery·藏往知来资源发现平台(Also as: 超星发现系统)","y":[1408,1183,1535],"present":[1,1,1]},{"cat":"单独预约终端","name":"Bloomberg Terminal 彭博终端","y":[2429,2556,1529],"present":[1,1,1]},{"cat":"期刊/图书·整合平台","name":"WANFANG DATA中国学术期刊数据库（万方）","y":[2554,2547,1505],"present":[1,1,1]},{"cat":"期刊/图书·出版平台","name":"党政图书馆(also as: 中国共产党思想理论资源数据库)","y":[921,1194,1386],"present":[1,1,1]},{"cat":"期刊/图书·出版平台","name":"Springer Link","y":[2030,1470,1376],"present":[1,1,1]},{"cat":"法律文献","name":"Westlaw Classic","y":[2761,2263,1264],"present":[1,1,1]},{"cat":"期刊/图书·整合平台","name":"VIP维普中文期刊数据库","y":[1737,1800,1214],"present":[1,1,1]},{"cat":"其他综合","name":"Aminer AI","y":[null,1023,1192],"present":[0,1,1]},{"cat":"期刊/图书·整合平台","name":"ProQuest ABI/INFORM","y":[1755,1621,1182],"present":[1,1,1]},{"cat":"数值型数据库","name":"中经网统计数据库","y":[2260,2163,1137],"present":[1,1,1]},{"cat":"期刊/图书·出版平台","name":"SAGE（合并，子入口数随年份变化）","y":[528,824,1132],"present":[2,2,2],"merged":true,"members":["SAGE现刊数据库（人文社科子库）","SAGE回溯期刊数据库"],"memberData":[{"name":"SAGE现刊数据库（人文社科子库）","y":[261,373,517],"assetId":"30382635"},{"name":"SAGE回溯期刊数据库","y":[267,451,615],"assetId":"8058604"}]},{"cat":"试用数据库","name":"Qiyan 企研·社科大数据平台","y":[763,423,1106],"present":[1,1,1]},{"cat":"文献管理工具","name":"NoteExpress","y":[290,3030,1071],"present":[1,1,1]},{"cat":"索引/引文/文献计量","name":"MathSciNet","y":[248,657,1053],"present":[1,1,1]},{"cat":"其他综合","name":"Scopus AI","y":[null,10,1012],"present":[0,1,1]},{"cat":"新闻报刊杂志","name":"WiseSearch·慧科新闻搜索","y":[718,1075,986],"present":[1,1,1]},{"cat":"索引/引文/文献计量","name":"CSSCI·中文社会科学引文索引","y":[1104,973,974],"present":[1,1,1]},{"cat":"其他综合","name":"CAIXIN 财新数据通","y":[null,null,925],"present":[0,0,1]},{"cat":"期刊/图书·整合平台","name":"JSTOR电子图书","y":[691,789,845],"present":[1,1,1]},{"cat":"单独订购期刊","name":"Management Science (individually subscribed journal, via EBSCO)","y":[586,553,845],"present":[1,1,1]},{"cat":"索引/引文/文献计量","name":"Academic Resource Map 学术资源地图","y":[null,null,841],"present":[0,0,1]},{"cat":"期刊/图书·出版平台","name":"Taylor & Francis期刊数据库（人文社科）","y":[638,736,813],"present":[1,1,1]},{"cat":"法律文献","name":"IBFD Tax Research Platform","y":[652,953,807],"present":[1,1,1]},{"cat":"单独订购期刊","name":"AEA Journals. (American Economic Association) (individually subscribed journal)","y":[null,null,776],"present":[0,0,1]},{"cat":"历史/档案文献","name":"CADAL·大学数字图书馆国际合作计划","y":[2189,1691,752],"present":[1,1,1]},{"cat":"数值型数据库","name":"EMIS 全球新兴市场商业资讯数据库","y":[1176,1451,708],"present":[1,1,1]},{"cat":"学位论文","name":"WANFANG DATA中国学位论文全文数据库（万方）","y":[1115,1158,696],"present":[1,1,1]},{"cat":"期刊/图书·整合平台","name":"airiti Library· 华艺学术文献数据库（人文社科）","y":[1119,842,694],"present":[1,1,1]},{"cat":"法律文献","name":"Kluwer Global Tax Research Integrator · 威科全球税务研究信息库","y":[125,672,686],"present":[1,1,1]},{"cat":"索引/引文/文献计量","name":"ProQuest Dissertations & Theses Global","y":[943,876,674],"present":[1,1,1]},{"cat":"数值型数据库","name":"国务院发展研究中心信息网（国研网）","y":[1260,1119,667],"present":[1,1,1]},{"cat":"法律文献","name":"法信","y":[1192,1072,648],"present":[1,1,1]},{"cat":"法律文献","name":"Kluwer·威科先行财税数据库","y":[1074,1006,633],"present":[1,1,1]},{"cat":"期刊/图书·出版平台","name":"Cambridge Core·剑桥学术期刊人文与社科学科合集","y":[818,803,610],"present":[1,1,1]},{"cat":"期刊/图书·出版平台","name":"Oxford Academic Journals·牛津学术期刊数据库","y":[518,346,596],"present":[1,1,1]},{"cat":"数值型数据库","name":"Capital IQ","y":[916,776,580],"present":[1,1,1]},{"cat":"新闻报刊杂志","name":"Financial Times (ProQuest)","y":[678,374,566],"present":[1,1,1]},{"cat":"期刊/图书·整合平台","name":"超星数字图书馆","y":[1086,679,543],"present":[1,1,1]},{"cat":"法律文献","name":"Alpha智能法律操作系统","y":[null,12,534],"present":[0,1,1]},{"cat":"期刊/图书·出版平台","name":"IEEE Electronic Library (IEL)","y":[80,277,521],"present":[1,1,1]},{"cat":"新闻报刊杂志","name":"The Economist 图文版 (ProQuest)","y":[6,351,513],"present":[1,1,1]},{"cat":"期刊/图书·整合平台","name":"中国近代期刊全文数据库（1816-1949）","y":[null,1,512],"present":[0,1,1]},{"cat":"法律文献","name":"Kluwer Arbitration·威科国际商事与投资仲裁数据库","y":[498,645,491],"present":[1,1,1]},{"cat":"数值型数据库","name":"National Data·国家数据","y":[1216,961,483],"present":[1,1,1]},{"cat":"期刊/图书·出版平台","name":"Wiley电子图书数据库","y":[null,122,469],"present":[0,1,1]},{"cat":"学位论文","name":"ProQuest硕博士学位论文全文数据库","y":[690,490,458],"present":[1,1,1]},{"cat":"历史/档案文献","name":"晚清及民国期刊篇名数据库","y":[454,442,445],"present":[1,1,1]},{"cat":"期刊/图书·出版平台","name":"Emerald回溯期刊全文数据库","y":[374,374,431],"present":[1,1,1]},{"cat":"新闻报刊杂志","name":"Wall Street Journal (ProQuest)","y":[289,305,427],"present":[1,1,1]},{"cat":"索引/引文/文献计量","name":"Journal Citation Reports","y":[403,349,421],"present":[1,1,1]},{"cat":"法律文献","name":"Lexis.China律商网","y":[686,667,389],"present":[1,1,1]},{"cat":"数值型数据库","name":"THE World Bank·World Development Indicators (WDI)丨DataBank","y":[443,799,385],"present":[1,1,1]},{"cat":"单独预约终端","name":"FactSet","y":[466,475,369],"present":[1,1,1]},{"cat":"历史/档案文献","name":"中国近代图书全文数据库（1840-1949）","y":[448,575,361],"present":[1,1,1]},{"cat":"期刊/图书·出版平台","name":"ACM Digital Library","y":[1106,1155,346],"present":[1,1,1]},{"cat":"法律文献","name":"月旦知识库","y":[172,13,344],"present":[1,1,1]},{"cat":"索引/引文/文献计量","name":"OCLC WorldCat dissertations and theses · OCLC全球硕博士论文数据库","y":[null,73,313],"present":[0,1,1]},{"cat":"期刊/图书·出版平台","name":"AMS Journals","y":[317,371,299],"present":[1,1,1]},{"cat":"期刊/图书·出版平台","name":"PiShu·皮书数据库","y":[659,590,276],"present":[1,1,1]},{"cat":"其他综合","name":"CAIXIN Global 财新数据通（英文版）","y":[null,null,252],"present":[0,0,1]},{"cat":"数值型数据库","name":"中经网产业数据库","y":[716,575,251],"present":[1,1,1]},{"cat":"期刊/图书·出版平台","name":"Taylor & Francis电子书数据库","y":[216,168,246],"present":[1,1,1]},{"cat":"单独预约终端","name":"中指数据库应用系统","y":[410,334,245],"present":[1,1,1]},{"cat":"期刊/图书·整合平台","name":"人大复印资料全文数据库","y":[326,414,230],"present":[1,1,1]},{"cat":"期刊/图书·出版平台","name":"Oxford Scholarship Online·牛津学术专著在线","y":[220,147,228],"present":[1,1,1]},{"cat":"期刊/图书·出版平台","name":"中国社会科学文库","y":[139,111,224],"present":[1,1,1]},{"cat":"法律文献","name":"Jus Mundi","y":[null,109,205],"present":[0,1,1]},{"cat":"期刊/图书·出版平台","name":"Emerald管理学期刊数据库","y":[209,204,200],"present":[1,1,1]},{"cat":"法律文献","name":"Kluwer Intellectual Property Law · 威科国际知识产权法律与实务数据库","y":[142,185,200],"present":[1,1,1]},{"cat":"数值型数据库","name":"巨灵财经资讯系统","y":[203,201,183],"present":[1,1,1]},{"cat":"期刊/图书·出版平台","name":"Emerald电子系列丛书","y":[251,173,179],"present":[1,1,1]},{"cat":"索引/引文/文献计量","name":"InCites","y":[325,390,178],"present":[1,1,1]},{"cat":"期刊/图书·整合平台","name":"ProQuest Ebook Central (formly: MyiLibrary)","y":[162,125,177],"present":[1,1,1]},{"cat":"历史/档案文献","name":"大成老旧刊全文数据库","y":[289,65,177],"present":[1,1,1]},{"cat":"其他综合","name":"IBFD（全库）","y":[null,null,173],"present":[0,0,1]},{"cat":"其他综合","name":"AI素养与技能提升数据库","y":[null,179,170],"present":[0,1,1]},{"cat":"案例/行业报告","name":"ProQuest Business Market Research Collection","y":[406,387,169],"present":[1,1,1]},{"cat":"单独订购期刊","name":"Marketing Science (individually subscribed journal, via EBSCO)","y":[128,112,159],"present":[1,1,1]},{"cat":"期刊/图书·整合平台","name":"De Gruyter","y":[null,null,159],"present":[0,0,1]},{"cat":"新闻报刊杂志","name":"The Economist Online (ProQuest)","y":[483,276,158],"present":[1,1,1]},{"cat":"文献管理工具","name":"NoteExpress Web·青提学术","y":[131,476,153],"present":[1,1,1]},{"cat":"索引/引文/文献计量","name":"Essential Science Indicators","y":[85,146,152],"present":[1,1,1]},{"cat":"期刊/图书·整合平台","name":"汇云书舍 (also as: 京东读书专业版)","y":[230,204,149],"present":[1,1,1]},{"cat":"单独订购期刊","name":"Operations Research (individually subscribed journal)","y":[140,105,147],"present":[1,1,1]},{"cat":"文献管理工具","name":"EndNote","y":[231,335,144],"present":[1,1,1]},{"cat":"期刊/图书·出版平台","name":"SIAM Digital Library","y":[108,123,128],"present":[1,1,1]},{"cat":"期刊/图书·出版平台","name":"Frontiers·《前沿》系列期刊","y":[149,140,128],"present":[1,1,1]},{"cat":"期刊/图书·整合平台","name":"CNPeReading·易阅通数字平台","y":[29,null,128],"present":[1,0,1]},{"cat":"视频/学习培训","name":"新东方多媒体学习库","y":[249,180,127],"present":[1,1,1]},{"cat":"期刊/图书·整合平台","name":"World Scientific (EBA模式)","y":[null,92,111],"present":[0,1,1]},{"cat":"期刊/图书·整合平台","name":"书香校园电子书数据库","y":[185,125,109],"present":[1,1,1]},{"cat":"其他综合","name":"尚古汇典·古籍数字服务平台","y":[null,null,106],"present":[0,0,1]},{"cat":"法律文献","name":"北大法意教育频道","y":[257,219,98],"present":[1,1,1]},{"cat":"视频/学习培训","name":"新东方互动口语平台","y":[182,132,97],"present":[1,1,1]},{"cat":"期刊/图书·整合平台","name":"OCLC FirstSearch Service","y":[224,82,96],"present":[1,1,1]},{"cat":"期刊/图书·出版平台","name":"IMF eLibrary","y":[226,270,88],"present":[1,1,1]},{"cat":"其他综合","name":"Morningstar Direct · 晨星","y":[null,119,86],"present":[0,1,1]},{"cat":"期刊/图书·整合平台","name":"Keledge 可知","y":[184,135,85],"present":[1,1,1]},{"cat":"数值型数据库","name":"OECD iLibrary","y":[172,146,84],"present":[1,1,1]},{"cat":"单独预约终端","name":"聚源金融终端","y":[184,244,84],"present":[1,1,1]},{"cat":"期刊/图书·整合平台","name":"Itext（爱教材）外文电子书","y":[138,95,81],"present":[1,1,1]},{"cat":"其他综合","name":"Beck-Online德文法律数据库","y":[null,null,81],"present":[0,0,1]},{"cat":"期刊/图书·整合平台","name":"Project Muse","y":[71,87,79],"present":[1,1,1]},{"cat":"期刊/图书·出版平台","name":"中国社会科学年鉴数据库","y":[8,2,79],"present":[1,1,1]},{"cat":"其他综合","name":"科应全球创新数据平台","y":[null,30,79],"present":[0,1,1]},{"cat":"期刊/图书·整合平台","name":"爱学术外文原版电子书集成平台（EBA模式）","y":[null,59,78],"present":[0,1,1]},{"cat":"学位论文","name":"国家图书馆博士学位论文数据库","y":[125,106,77],"present":[1,1,1]},{"cat":"视频/学习培训","name":"MET世界语言学习馆","y":[null,null,76],"present":[0,0,1]},{"cat":"期刊/图书·出版平台","name":"Oxford Scholarship Online·牛津学术专著数据库（爱学术平台）","y":[70,73,75],"present":[1,1,1]},{"cat":"数值型数据库","name":"OECD.Stat","y":[218,202,74],"present":[1,1,1]},{"cat":"其他综合","name":"国家自然科学基金基础研究知识库","y":[82,63,72],"present":[1,1,1]},{"cat":"期刊/图书·出版平台","name":"THE World Bank·eLibrary","y":[105,123,69],"present":[1,1,1]},{"cat":"索引/引文/文献计量","name":"Linguistics and Language Behavior Abstracts(LLBA, from: ProQuest)","y":[79,59,65],"present":[1,1,1]},{"cat":"数值型数据库","name":"THE World Bank·Global Economic Monitor (GEM) 丨DataBank","y":[196,166,63],"present":[1,1,1]},{"cat":"其他综合","name":"籍合网","y":[null,null,61],"present":[0,0,1]},{"cat":"数值型数据库","name":"Hoover’s Company Records (ProQuest)","y":[98,78,58],"present":[1,1,1]},{"cat":"视频/学习培训","name":"51CTO学堂","y":[183,93,57],"present":[1,1,1]},{"cat":"其他综合","name":"经济学教研资源系统","y":[88,76,55],"present":[1,1,1]},{"cat":"视频/学习培训","name":"WANFANG DATA万方视频","y":[78,85,52],"present":[1,1,1]},{"cat":"历史/档案文献","name":"Proquest Historical Newspapers: Chinese Newspapers Collection (1832-1953)","y":[182,101,51],"present":[1,1,1]},{"cat":"其他综合","name":"问天AI研究助手","y":[null,121,49],"present":[0,1,1]},{"cat":"历史/档案文献","name":"尚古汇典·汇编文献数据库·文渊阁四库全书","y":[null,null,45],"present":[0,0,1]},{"cat":"单独订购期刊","name":"Contemporary Literature (individually subscribed journal)","y":[66,39,42],"present":[1,1,1]},{"cat":"视频/学习培训","name":"新东方掌上学习平台","y":[126,93,41],"present":[1,1,1]},{"cat":"期刊/图书·整合平台","name":"博看AI书苑","y":[null,null,41],"present":[0,0,1]},{"cat":"新闻报刊杂志","name":"中国近代报刊数据库","y":[422,null,40],"present":[1,0,1]},{"cat":"其他综合","name":"Cengage Teaching Resource Center学科资源中心(TRC)","y":[null,83,36],"present":[0,1,1]},{"cat":"其他综合","name":"创新树-LiteracyAI","y":[null,34,35],"present":[0,1,1]},{"cat":"单独订购期刊","name":"Journal of Religion, The. (Online Ed.) (individually subscribed journal)","y":[null,null,32],"present":[0,0,1]},{"cat":"其他综合","name":"中国百科网","y":[null,null,31],"present":[0,0,1]},{"cat":"单独订购期刊","name":"Journal of Fixed Income. (Online Ed.) (individually subscribed journal)","y":[null,null,30],"present":[0,0,1]},{"cat":"单独订购期刊","name":"Land Economics (individually subscribed journal)","y":[35,35,28],"present":[1,1,1]},{"cat":"数值型数据库","name":"THE World Bank·International Debt Statistics (IDS, former known as: GDF)丨DataBank","y":[92,74,27],"present":[1,1,1]},{"cat":"单独订购期刊","name":"Journal of Credit Risk, The. (Online Ed.) (individually subscribed journal)","y":[null,null,26],"present":[0,0,1]},{"cat":"其他综合","name":"执中 · ZERONE SaaS平台","y":[null,null,25],"present":[0,0,1]},{"cat":"期刊/图书·整合平台","name":"畅想之星随书资源数据库","y":[53,36,24],"present":[1,1,1]},{"cat":"单独订购期刊","name":"Journal of Risk, The. (Online Only) (individually subscribed journal)","y":[null,null,20],"present":[0,0,1]},{"cat":"其他综合","name":"创新树-全球创新知识平台","y":[null,5,19],"present":[0,1,1]},{"cat":"单独订购期刊","name":"Philosophical Review (individually subscribed journal)","y":[null,null,19],"present":[0,0,1]},{"cat":"单独订购期刊","name":"Journal of Human Resources (individually subscribed journal)","y":[55,61,17],"present":[1,1,1]},{"cat":"其他综合","name":"Scite","y":[null,136,17],"present":[0,1,1]},{"cat":"历史/档案文献","name":"四库全编数据库","y":[147,null,11],"present":[1,0,1]},{"cat":"单独订购期刊","name":"New Left Review. (Online Ed.) (individually subscribed journal)","y":[null,null,10],"present":[0,0,1]},{"cat":"视频/学习培训","name":"高校信息素养教育数据库","y":[null,32,9],"present":[0,1,1]},{"cat":"历史/档案文献","name":"世界经典美术作品库","y":[76,null,8],"present":[1,0,1]},{"cat":"期刊/图书·整合平台","name":"民国图书库","y":[175,null,8],"present":[1,0,1]},{"cat":"历史/档案文献","name":"域外汉籍数据库","y":[68,38,7],"present":[1,1,1]},{"cat":"期刊/图书·整合平台","name":"红色文献数据库","y":[83,null,7],"present":[1,0,1]},{"cat":"单独订购期刊","name":"International Philosophical Quarterly. (Online Ed.) (individually subscribed journal)","y":[null,null,7],"present":[0,0,1]},{"cat":"其他综合","name":"古地图数据库","y":[92,null,6],"present":[1,0,1]},{"cat":"视频/学习培训","name":"睿则恩电影资料库","y":[69,null,6],"present":[1,0,1]},{"cat":"其他综合","name":"睿则恩音乐作品库","y":[32,null,3],"present":[1,0,1]},{"cat":"期刊/图书·整合平台","name":"精品画报数据库","y":[26,null,1],"present":[1,0,1]},{"cat":"其他综合","name":"中共党史期刊数据库","y":[75,30,null],"present":[1,1,0]},{"cat":"其他综合","name":"新华日报 1938-1947（域外汉籍数据库）","y":[41,null,null],"present":[1,0,0]},{"cat":"其他综合","name":"申报（域外汉籍数据库）","y":[100,null,null],"present":[1,0,0]},{"cat":"其他综合","name":"爱迪科森职业全能培训库","y":[47,1,null],"present":[1,1,0]},{"cat":"其他综合","name":"爱迪科森网上报告厅","y":[25,1,null],"present":[1,1,0]},{"cat":"其他综合","name":"50lessons（世界商业领袖资料库）","y":[55,23,null],"present":[1,1,0]},{"cat":"其他综合","name":"Economist Intelligence Unit ViewsWire (ProQuest)","y":[182,127,null],"present":[1,1,0]},{"cat":"其他综合","name":"KUKE·库客音乐","y":[39,null,null],"present":[1,0,0]},{"cat":"其他综合","name":"税签网","y":[87,1,null],"present":[1,1,0]},{"cat":"其他综合","name":"中国专业学位案例中心","y":[163,55,null],"present":[1,1,0]},{"cat":"其他综合","name":"中国近代期刊全文数据库（1833-1949）/中国近代报纸全文数据库（1850-1951）","y":[169,null,null],"present":[1,0,0]},{"cat":"其他综合","name":"TVMVDB权威资讯教研智库（经济资讯教研库）","y":[52,2,null],"present":[1,1,0]},{"cat":"其他综合","name":"TVMVDB权威资讯教研智库（综合库）","y":[49,1,null],"present":[1,1,0]},{"cat":"其他综合","name":"TVMVDB权威资讯教研智库（法学资讯教研库）","y":[80,3,null],"present":[1,1,0]},{"cat":"其他综合","name":"域外藏中国方志数据库","y":[57,null,null],"present":[1,0,0]},{"cat":"其他综合","name":"近代教材库","y":[113,null,null],"present":[1,0,0]},{"cat":"其他综合","name":"Kluwer CCH Answerconnect","y":[31,null,null],"present":[1,0,0]},{"cat":"其他综合","name":"中国基本古籍库","y":[139,null,null],"present":[1,0,0]},{"cat":"其他综合","name":"中经网企业数据库","y":[187,null,null],"present":[1,0,0]},{"cat":"其他综合","name":"ChatLibrary AI智能服务平台","y":[123,null,null],"present":[1,0,0]},{"cat":"其他综合","name":"新时代中国特色社会主义思想政治课程数据库","y":[86,null,null],"present":[1,0,0]},{"cat":"其他综合","name":"国信房地产信息网","y":[127,65,null],"present":[1,1,0]},{"cat":"其他综合","name":"药融云","y":[74,null,null],"present":[1,0,0]},{"cat":"其他综合","name":"World Scientific·世界科技电子书","y":[12,null,null],"present":[1,0,0]},{"cat":"其他综合","name":"SciVal","y":[18,null,null],"present":[1,0,0]},{"cat":"其他综合","name":"Web of Science研究助手（Web of Science Research Assistant）","y":[null,365,null],"present":[0,1,0]},{"cat":"其他综合","name":"ERS 学术资源地图AI版","y":[null,47,null],"present":[0,1,0]},{"cat":"其他综合","name":"森浦Qeubee终端","y":[null,34,null],"present":[0,1,0]},{"cat":"其他综合","name":"Practical Law·法律实务库","y":[null,38,null],"present":[0,1,0]},{"cat":"其他综合","name":"VIP维普“问问","y":[null,52,null],"present":[0,1,0]},{"cat":"其他综合","name":"Grammarly","y":[null,13,null],"present":[0,1,0]},{"cat":"其他综合","name":"诉答律智能体","y":[null,32,null],"present":[0,1,0]},{"cat":"其他综合","name":"中国近代期刊全文数据库/中国近代报纸全文数据库","y":[null,256,null],"present":[0,1,0]},{"cat":"其他综合","name":"Wiley Online Library电子期刊全文库-数学统计学科组","y":[null,10,null],"present":[0,1,0]},{"cat":"其他综合","name":"Engineering Village · EI","y":[null,24,null],"present":[0,1,0]},{"cat":"其他综合","name":"睿则恩视频","y":[28,null,null],"present":[1,0,0]}],"totals_all":[294934,277330,236045],"totals_common":[290775,272732,222039],"note":"全年1-12月，2026年12月截至18日；含三年进出全部单位，y为null表示该年无记录（数据空缺，非0）"};
 var YEARS = [2024,2025,2026];
 /* 资产 ID 对照（据 database_clicks 数值化清洗版同名资产），供上传更新时按 ID 匹配 */
 var ASSET_ID_BY_NAME = {"50lessons（世界商业领袖资料库）": "30698425", "51CTO学堂": "47111639", "ACM Digital Library": "38864294", "AEA Journals. (American Economic Association) (individually subscribed journal)": "52863248", "AI素养与技能提升数据库": "52369491", "AMS Journals": "48824222", "Academic Resource Map 学术资源地图": "53005660", "Alpha智能法律操作系统": "52735714", "Aminer AI": "52342500", "BLyun·百链云图书馆": "48099329", "BankFocus·全球银行与金融机构分析库": "8058560", "Beck-Online德文法律数据库": "52834021", "Bloomberg Businesweek (EBSCO)": "49937031", "Bloomberg Terminal 彭博终端": "8058574", "CADAL·大学数字图书馆国际合作计划": "48211015", "CAIXIN Global 财新数据通（英文版）": "52754228", "CAIXIN 财新数据通": "52754226", "CEIC·中国经济数据库": "30605720", "CNKI中国知网-中国优秀博硕士学位论文全文数据库": "8058433", "CNKI中国知网-中国年鉴网络出版总库": "30608048", "CNKI中国知网-中国引文数据库": "37650301", "CNKI中国知网-中国期刊全文数据库": "8058182", "CNKI中国知网-中国经济社会大数据平台": "8058565", "CNKI中国知网-中国重要报纸全文数据库": "47083859", "CNKI中国知网-总入口": "51433016", "CNKI知网AI学术研究助手": "52337904", "CNKI知网AI知数": "52337767", "CNKI知网总库AI增强检索": "52337761", "CNPeReading·易阅通数字平台": "52175092", "CRSP (via: WRDS)": "31857727", "CSMAR·国泰安数据服务中心": "8058575", "CSSCI·中文社会科学引文索引": "8058589", "CX Discovery·藏往知来资源发现平台(Also as: 超星发现系统)": "50025953", "Cambridge Core·剑桥学术期刊人文与社科学科合集": "50779940", "Capital IQ": "30511220", "Cengage Teaching Resource Center学科资源中心(TRC)": "52600822", "ChatLibrary AI智能服务平台": "51770370", "Compustat (via: WRDS)": "31857732", "Contemporary Literature (individually subscribed journal)": "47113403", "De Gruyter": "51052375", "DealScan (via: WRDS)": "51639989", "Duxiu·读秀知识库": "8058544", "EBSCO  Arab World Research Source·阿拉伯世界研究全文库": "30483644", "EBSCO Academic Source Complete·全学科学术全文数据库ASC": "8058598", "EBSCO Applied Science & Technology Source·应用科学与技术全文库": "30483554", "EBSCO Art & Architecture Source·艺术全文库": "30481373", "EBSCO BSI for Business Source Complete": "30608260", "EBSCO Business Book Summaries·商业书籍评论及精华概述数据库": "30422982", "EBSCO Business Source Complete·财经类学术全文数据库": "30381965", "EBSCO Central & Eastern European Academic Source·中东欧期刊全文库": "30483667", "EBSCO Energy & Power Source·国际能源与动力全文库": "30483654", "EBSCO Engineering Source·工程学全文库": "30483665", "EBSCO Environment Complete·环境与生态学全文库": "30483580", "EBSCO Historical Abstracts with Full Text·世界历史全文库": "30483627", "EBSCO Humanities Source·人文学全文库": "30423160", "EBSCO Library & Information Science Source·图书馆学、信息学全文库": "30483589", "EBSCO Literary Reference Center Plus·英美文学参考资源中心": "30481416", "EBSCO Multimedia": "52610894", "EBSCO Political Science Complete·政治科学全文库": "30483163", "EBSCO SPORTDiscus with Full Text·运动科学与康复医学全文库": "30483536", "EBSCO SocINDEX with Full Text·社会学专业全文库": "30482766", "EBSCO美国地区商业新闻数据库": "47113456", "EMIS 全球新兴市场商业资讯数据库": "8058539", "EPS全球统计数据/分析平台": "8058540", "ERS 学术资源地图AI版": "52330976", "ESG package（via: WRDS）": "51640027", "EconLit with Full Text· 美国经济学会全文数据库 (via EBSCO)": "8058607", "Economist Intelligence Unit ViewsWire (ProQuest)": "32566308", "Emerald回溯期刊全文数据库": "30261982", "Emerald电子系列丛书": "30079346", "Emerald管理学期刊数据库": "8058603", "EndNote": "51689701", "Engineering Village · EI": "52673829", "Entrepreneur (EBSCO)": "52610882", "Essential Science Indicators": "38016870", "FactSet": "51666869", "Financial Times (ProQuest)": "32566141", "Forbes (EBSCO)": "49937034", "Fortune (EBSCO)": "49937030", "Frontiers·《前沿》系列期刊": "50133521", "Grammarly": "52379277", "Harvard Business Review (EBSCO)": "32566614", "HeinOnline Law Journal Library": "8058773", "Hoover’s Company Records (ProQuest)": "49105698", "I/B/E/S（via: WRDS）": "51640003", "IBFD Tax Research Platform": "38864962", "IBFD（全库）": "52863241", "IEEE Electronic Library (IEL)": "52130261", "IMF eLibrary": "30608111", "InCites": "47524311", "International Philosophical Quarterly. (Online Ed.) (individually subscribed journal)": "52863243", "Itext（爱教材）外文电子书": "51640828", "JSTOR电子图书": "30122032", "JSTOR电子期刊全文过刊库": "8058599", "Journal Citation Reports": "48673119", "Journal of Credit Risk, The. (Online Ed.) (individually subscribed journal)": "52863246", "Journal of Fixed Income. (Online Ed.) (individually subscribed journal)": "52863245", "Journal of Human Resources (individually subscribed journal)": "47111727", "Journal of Religion, The. (Online Ed.) (individually subscribed journal)": "52863244", "Journal of Risk, The. (Online Only) (individually subscribed journal)": "52863249", "Jus Mundi": "52229032", "KUKE·库客音乐": "41922107", "Keledge 可知": "51641053", "Kluwer Arbitration·威科国际商事与投资仲裁数据库": "8058717", "Kluwer CCH Answerconnect": "50335055", "Kluwer Global Tax Research Integrator · 威科全球税务研究信息库": "8058718", "Kluwer Intellectual Property Law · 威科国际知识产权法律与实务数据库": "8058716", "Kluwer·威科先行财税数据库": "50335848", "Land Economics (individually subscribed journal)": "47113408", "Lexis Advance全球法律数据库": "8058846", "Lexis.China律商网": "8058793", "Library, Information Science & Technology Abstracts (LISTA)  from EBSCO": "52744126", "Linguistics and Language Behavior Abstracts(LLBA, from: ProQuest)": "48091318", "MET世界语言学习馆": "53152018", "Management Science (individually subscribed journal, via EBSCO)": "47113417", "Marketing Science (individually subscribed journal, via EBSCO)": "47113418", "MathSciNet": "30482777", "Morningstar Direct · 晨星": "52512646", "National Data·国家数据": "8058652", "New Left Review. (Online Ed.) (individually subscribed journal)": "52863247", "NoteExpress": "51689707", "NoteExpress Web·青提学术": "51689711", "OCLC FirstSearch Service": "47612926", "OCLC WorldCat dissertations and theses · OCLC全球硕博士论文数据库": "52501895", "OECD iLibrary": "30608150", "OECD.Stat": "8058651", "Operations Research (individually subscribed journal)": "47113426", "Orbis ASIA PACIFIC·亚太企业数据库": "8058572", "Orbis M&A·全球并购交易分析库（formerly known as: Zephyr·全球并购交易分析库）": "30608031", "Orbis全球企业数据库": "52632886", "Oxford Academic Journals·牛津学术期刊数据库": "44927281", "Oxford Scholarship Online·牛津学术专著在线": "8058468", "Oxford Scholarship Online·牛津学术专著数据库（爱学术平台）": "48770471", "Philosophical Review (individually subscribed journal)": "52863242", "PiShu·皮书数据库": "8058619", "Practical Law·法律实务库": "52335316", "ProQuest ABI/INFORM": "31739537", "ProQuest Business Market Research Collection": "30608329", "ProQuest Dissertations & Theses Global": "8058481", "ProQuest Ebook Central (formly: MyiLibrary)": "8058469", "ProQuest硕博士学位论文全文数据库": "8058449", "ProQuest系列电子期刊报纸数据库(总入口)": "8058600", "Project Muse": "48825248", "Proquest Historical Newspapers: Chinese Newspapers Collection (1832-1953)": "30421020", "Qiyan 企研·社科大数据平台": "51736953", "RESSET 锐思数据库": "30554585", "Ratings Xpress·标准普尔评级数据（via: WRDS）": "48945722", "SAGE回溯期刊数据库": "8058604", "SAGE现刊数据库（人文社科子库）": "30382635", "SIAM Digital Library": "28382161", "SUFE Dissertation Database·上海财经大学学位论文数据库": "8058630", "SciVal": "52175096", "Science Citation Index Expanded (SCIE)": "8058616", "ScienceDirect": "8058601", "Scite": "52379276", "Scopus": "48237622", "Scopus AI": "52735715", "Social Science Citation Index (SSCI)": "8058432", "Springer Link": "30082137", "THE World Bank·Global Economic Monitor (GEM) 丨DataBank": "8058537", "THE World Bank·International Debt Statistics (IDS, former known as: GDF)丨DataBank": "8058535", "THE World Bank·World Development Indicators (WDI)丨DataBank": "8058536", "THE World Bank·eLibrary": "8058622", "TVMVDB权威资讯教研智库（法学资讯教研库）": "49423293", "TVMVDB权威资讯教研智库（经济资讯教研库）": "49423002", "TVMVDB权威资讯教研智库（综合库）": "49423281", "Taylor & Francis期刊数据库（人文社科）": "30481141", "Taylor & Francis电子书数据库": "30122100", "The Economist Online (ProQuest)": "32566624", "The Economist 图文版 (ProQuest)": "52210228", "Time Magazine (EBSCO)": "37988354", "VIP维普“问问": "52342499", "VIP维普中文期刊数据库": "8058184", "WANFANG DATA万方视频": "30675098", "WANFANG DATA中国学位论文全文数据库（万方）": "8057740", "WANFANG DATA中国学术期刊数据库（万方）": "8058185", "WRDS": "8058559", "Wall Street Journal (ProQuest)": "32566646", "Web of Science研究助手（Web of Science Research Assistant）": "52330967", "Westlaw Classic": "8058715", "Wiley Online Library电子期刊全文库": "8058605", "Wiley Online Library电子期刊全文库-数学统计学科组": "52648260", "Wiley电子图书数据库": "52635606", "Wind终端": "8058533", "WiseSearch·慧科新闻搜索": "48945205", "World Scientific (EBA模式)": "52397477", "World Scientific·世界科技电子书": "52117936", "airiti Library· 华艺学术文献数据库（人文社科）": "30483671", "世界经典美术作品库": "47113448", "中共党史期刊数据库": "30261946", "中国专业学位案例中心": "48825303", "中国基本古籍库": "50908888", "中国百科网": "53011694", "中国社会科学年鉴数据库": "49425936", "中国社会科学文库": "49425922", "中国近代图书全文数据库（1840-1949）": "48944566", "中国近代报刊数据库": "30081461", "中国近代期刊全文数据库/中国近代报纸全文数据库": "52598509", "中国近代期刊全文数据库（1816-1949）": "52735716", "中国近代期刊全文数据库（1833-1949）/中国近代报纸全文数据库（1850-1951）": "48944667", "中指数据库应用系统": "49093330", "中经网产业数据库": "8058527", "中经网企业数据库": "51689687", "中经网统计数据库": "8058563", "书香校园电子书数据库": "30081238", "人大复印资料全文数据库": "8058183", "党政图书馆(also as: 中国共产党思想理论资源数据库)": "30082132", "创新树-LiteracyAI": "52659088", "创新树-全球创新知识平台": "52728052", "北大法律信息网": "8058613", "北大法意教育频道": "8058614", "博看AI书苑": "52845857", "古地图数据库": "49807809", "四库全编数据库": "49807328", "国信房地产信息网": "52073257", "国务院发展研究中心信息网（国研网）": "8058828", "国家图书馆博士学位论文数据库": "8058590", "国家自然科学基金基础研究知识库": "30480935", "域外汉籍数据库": "30081202", "域外藏中国方志数据库": "49807831", "大成老旧刊全文数据库": "8058609", "尚古汇典·古籍数字服务平台": "52754205", "尚古汇典·汇编文献数据库·文渊阁四库全书": "53133216", "巨灵财经资讯系统": "30384685", "执中 · ZERONE SaaS平台": "53017881", "新东方互动口语平台": "30698457", "新东方多媒体学习库": "30698441", "新东方掌上学习平台": "47111706", "新华日报 1938-1947（域外汉籍数据库）": "30421089", "新时代中国特色社会主义思想政治课程数据库": "51878324", "晚清及民国期刊篇名数据库": "30384746", "月旦知识库": "50338604", "森浦Qeubee终端": "52332663", "民国图书库": "49807802", "汇云书舍 (also as: 京东读书专业版)": "50017570", "法信": "49364461", "爱学术外文原版电子书集成平台（EBA模式）": "52381021", "爱迪科森网上报告厅": "30672068", "爱迪科森职业全能培训库": "30631562", "申报（域外汉籍数据库）": "30480913", "畅想之星随书资源数据库": "48915164", "睿则恩电影资料库": "49807814", "睿则恩视频": "8058626", "睿则恩音乐作品库": "49807824", "知网研学": "52337906", "科应全球创新数据平台": "52370936", "税签网": "47557707", "籍合网": "52830953", "精品画报数据库": "49807882", "红色文献数据库": "49807884", "经济学教研资源系统": "48825421", "聚源金融终端": "48877395", "药融云": "52077782", "诉答律智能体": "52460349", "超星数字图书馆": "8058416", "近代教材库": "49807886", "问天AI研究助手": "52359637", "高校信息素养教育数据库": "52369492"};
@@ -385,6 +406,9 @@ function decorateUnits(units){
     u.id = i;
     if(u.merged){
       if(!u.memberIds) u.memberIds = (u.members||[]).map(function(m){ return ASSET_ID_BY_NAME[m]||null; });
+      if(!u.memberData) u.memberData = (u.members||[]).map(function(m,mi){
+        return {name:m, y:[null,null,null], assetId:u.memberIds[mi]||null};
+      });
     } else if(!u.assetId){
       u.assetId = ASSET_ID_BY_NAME[u.name]||null;
     }
@@ -419,6 +443,9 @@ var state = {
   search: "",
   expanded: new Set(["期刊/图书·整合平台","期刊/图书·出版平台"]),
   expandedFolds: new Set(),      // 左侧折叠区（跨年无记录/低用量）手动展开状态，默认收起
+  expandedParts: new Set(),      // 左侧列表已展开分项的合并组 unit id
+  expandedTableParts: new Set(), // 明细表已展开分项行："u<unitId>" / "b<bindingId>"
+  selectedParts: new Set(),      // 单独呈现的分项："m:<unitId>:<成员序号>" / "b:<bindingId>:<unitId>"
   searchFoldClosed: new Set(),   // 搜索时被手动收起的折叠区（新搜索时清空，命中自动展开）
   sortKey: "y2", sortDir: -1,
   preset: "plat"
@@ -452,6 +479,85 @@ function effectiveUnits(){
   return UNITS.filter(function(u){
     return state.selected.has(u.id) && (!state.completeOnly || isComplete(u));
   });
+}
+
+/* ---------- 合并组 / 绑定组分项 ---------- */
+function groupShortName(u){
+  return u.name.replace(/（合并.*$/,"").replace(/系列数据库$/,"系列");
+}
+function memberParts(u){
+  return (u.memberData||[]).map(function(md,mi){
+    return {idx:mi, name:md.name, y:md.y, assetId:md.assetId};
+  }).sort(function(a,b){
+    for(var i=2;i>=0;i--){
+      var d=(b.y[i]==null?-1:b.y[i])-(a.y[i]==null?-1:a.y[i]);
+      if(d) return d;
+    }
+    return a.name<b.name?-1:(a.name>b.name?1:0);
+  });
+}
+function bindingTotalY(b){
+  var sel = b.members.map(function(id){return UNITS[id];})
+    .filter(function(u){ return u && state.selected.has(u.id); });
+  var list = sel.length ? sel : b.members.map(function(id){return UNITS[id];}).filter(Boolean);
+  return [0,1,2].map(function(i){
+    var s=null;
+    list.forEach(function(u){ if(u.y[i]!=null) s=(s||0)+u.y[i]; });
+    return s;
+  });
+}
+function partShare(v,total){ return (v==null || !total) ? null : v/total; }
+function partValsHTML(y, groupY){
+  return YEARS.map(function(yr,i){
+    if(y[i]==null) return yr+' <span class="miss-cell">—无记录</span>';
+    var sh = partShare(y[i], groupY && groupY[i]);
+    return yr+' <span class="num">'+fmt(y[i])+'</span>'
+      + (sh==null ? "" : '（占组 '+pct(sh, sh<0.01?2:1)+'）');
+  }).join(" · ");
+}
+/* 已勾选单独呈现的分项描述；countedInAggregate=false 表示已含于合并/绑定总值，汇总不重复计入 */
+function selectedPartList(){
+  var effIds = new Set(effectiveUnits().map(function(u){return u.id;}));
+  var out = [];
+  state.selectedParts.forEach(function(key){
+    var p = key.split(":"), d = null;
+    if(p[0]==="m"){
+      var u = UNITS[+p[1]], md = u && u.memberData && u.memberData[+p[2]];
+      if(!md) return;
+      d = {key:key, kind:"merged", groupUnit:u, groupLabel:groupShortName(u),
+           name:md.name, y:md.y, cat:u.cat, groupY:u.y,
+           countedInAggregate: !effIds.has(u.id)};
+    } else if(p[0]==="b"){
+      var b = state.bindings.filter(function(x){return x.id===+p[1];})[0];
+      var mu = UNITS[+p[2]];
+      if(!b || !mu || b.members.indexOf(mu.id)<0) return;
+      d = {key:key, kind:"binding", binding:b, memberUnit:mu, groupLabel:b.name,
+           name:mu.name, y:mu.y, cat:mu.cat, groupY:bindingTotalY(b),
+           countedInAggregate: !effIds.has(mu.id)};
+    }
+    if(!d) return;
+    d.complete = d.y.every(function(v){return v!=null;});
+    d.visible = !state.completeOnly || d.complete;
+    out.push(d);
+  });
+  return out;
+}
+function partPseudo(d){
+  return {name:d.name, cat:d.cat, y:d.y, merged:false,
+          present:d.y.map(function(v){return v==null?0:1;})};
+}
+function partEntity(d){
+  var e = sumEntity(d.name, d.groupLabel+" 分项", [partPseudo(d)], "part", null);
+  e.part = d; e.partOf = d.groupLabel;
+  return e;
+}
+/* 所选合计：单位 + 未被合并/绑定总值包含的分项，避免重复计数 */
+function aggregateEntity(){
+  var units = effectiveUnits().slice();
+  selectedPartList().forEach(function(d){
+    if(d.visible && d.countedInAggregate) units.push(partPseudo(d));
+  });
+  return sumEntity("所选合计","",units,"group",null);
 }
 
 /* ---------- entity construction ---------- */
@@ -489,22 +595,28 @@ function entitiesForView(){
   var singles = eff.filter(function(u){ return !boundBindingOf(u.id); });
   var binds = state.bindings.map(function(b){ return bindingEntity(b,effIds); })
     .filter(Boolean);
+  var parts = selectedPartList().filter(function(d){ return d.visible; });
   if(state.view==="cat"){
-    var byCat = {};
+    var byCat = {}, soloParts = [];
     singles.forEach(function(u){ (byCat[u.cat]=byCat[u.cat]||[]).push(u); });
+    parts.forEach(function(d){
+      // 分项未被合并/绑定总值包含时计入所属类别；已包含时单独成列并列呈现，不重复计入类别合计
+      if(d.countedInAggregate) (byCat[d.cat]=byCat[d.cat]||[]).push(partPseudo(d));
+      else soloParts.push(partEntity(d));
+    });
     var ents = CATS.filter(function(c){return byCat[c];}).map(function(c){
       var total = UNITS.filter(function(u){return u.cat===c;}).length;
       return sumEntity(c, "已选 "+byCat[c].length+" / 该类共 "+total+" 个单位",
                        byCat[c], "cat", CAT_COLORS[c]||"#64748b");
     });
-    return ents.concat(binds);
+    return ents.concat(binds).concat(soloParts);
   }
-  // db view
+  // db view：单位、绑定总值与单独呈现的分项并列
   var ents2 = singles.map(function(u){
     var e = sumEntity(u.name, u.cat, [u], "unit", null);
     e.unit = u; return e;
   });
-  return ents2.concat(binds);
+  return ents2.concat(binds).concat(parts.map(partEntity));
 }
 function growth(e, from, to){
   // returns {val:number|null, na:bool, note:string}
@@ -535,7 +647,7 @@ function growthHTML(e, from, to){
   if(g.note) h += ' ' + warnIcon(g.note.replace(/^⚠\s*/,""),
     g.note.indexOf("成员")>=0
       ? "绑定单位有成员在涉及年份无记录，该年值为有记录成员之和，增幅受成员进出影响。"
-      : "合并组子入口数随年份变化，增幅含子入口进出影响。成员与子入口数见明细表该行 ⓘ。");
+      : "合并组子入口数随年份变化，增幅含子入口进出影响。展开该行「分项」可逐个查看子入口三年值与占组比例。");
   return h;
 }
 function yearCell(e,i){
@@ -593,9 +705,9 @@ function unitBadges(u){
   if(ml) h += '<span class="badge miss" tabindex="0" role="button" data-pop-title="⚠ '+esc(ml)+'"'
     + ' data-pop-body="该年无记录是数据空缺、不是 0；涉及空缺的同比与「2026 较 2024」不可比。打开「仅看三年均有记录的单位」可剔除进出影响。">⚠ '+esc(ml)+'</span>';
   if(mergedVaries(u)) h += '<span class="badge merge" tabindex="0" role="button" data-pop-title="合并组 · 子入口数变化"'
-    + ' data-pop-body="'+esc("子入口数 2024→2025→2026："+u.present.join(" → ")+"，跨年增幅含子入口进出影响。\n成员（"+(u.members||[]).length+" 个）："+(u.members||[]).join("、"))+'">子入口 '+u.present.join("→")+'</span>';
+    + ' data-pop-body="'+esc("子入口数 2024→2025→2026："+u.present.join(" → ")+"，跨年增幅含子入口进出影响。\n点该行下方「分项」可展开 "+(u.members||[]).length+" 个子入口，逐个查看三年点击量与占合并组比例，并可单独勾选与合并总值并列比较（汇总不重复计入）。")+'">子入口 '+u.present.join("→")+'</span>';
   else if(u.merged) h += '<span class="badge merge" tabindex="0" role="button" data-pop-title="合并组"'
-    + ' data-pop-body="'+esc("子入口 "+u.present[0]+" 个，成员："+(u.members||[]).join("、"))+'">合并组</span>';
+    + ' data-pop-body="'+esc("子入口 "+u.present[0]+" 个。点该行下方「分项」可展开各子入口，逐个查看三年点击量与占合并组比例，并可单独勾选与合并总值并列比较（汇总不重复计入）。")+'">合并组</span>';
   if(b) h += '<span class="badge bind" tabindex="0" role="button" data-pop-title="已绑定"'
     + ' data-pop-body="'+esc("已绑定为「"+b.name+"」（"+b.members.length+" 个成员），成员不再单独重复计入。")+'">已绑定：'+esc(b.name)+'</span>';
   if(u.isNew) h += '<span class="badge new" tabindex="0" role="button" data-pop-title="上传新增"'
@@ -629,10 +741,38 @@ function renderList(){
       var groups = {normal:[], miss:[], low:[]};
       shown.forEach(function(u){ groups[foldClass(u)].push(u); });
       var rowHTML = function(u){
-        return '<label class="unit-row'+(q?" search-hit":"")+'"><input type="checkbox" data-unit="'+u.id+'"'
+        var h = '<label class="unit-row'+(q?" search-hit":"")+'"><input type="checkbox" data-unit="'+u.id+'"'
           + (state.selected.has(u.id)?" checked":"") + '>'
           + '<span class="u-name">'+highlightName(u.name,q)+unitBadges(u)+'</span>'
           + '<span class="u-val num" title="2026 年点击">'+(u.y[2]==null?"—":fmt(u.y[2]))+'</span></label>';
+        if(u.merged && u.memberData && u.memberData.length){
+          var ql = q.toLowerCase();
+          var memberHit = q && u.memberData.some(function(md){
+            return md.name.toLowerCase().indexOf(ql)>=0;
+          });
+          var open = state.expandedParts.has(u.id) || memberHit;
+          var selParts = u.memberData.filter(function(md,mi){
+            return state.selectedParts.has("m:"+u.id+":"+mi);
+          }).length;
+          h += '<button type="button" class="parts-toggle" data-parts-toggle="'+u.id+'"'
+            + ' aria-expanded="'+open+'">分项（'+u.memberData.length+' 个子入口'
+            + (selParts ? '，已单独呈现 '+selParts+' 个' : '')+'） '+(open?"▾":"▸")+'</button>';
+          if(open){
+            h += '<div class="parts-box"><div class="parts-note">合并总值 '
+              + partValsHTML(u.y, null).replace(/（占组[^）]*）/g,"")
+              + '。勾选分项可单独加入比较，与合并总值并列呈现；汇总合计不重复计入已含于合并总值的分项。</div>'
+              + memberParts(u).map(function(mp){
+                  var key = "m:"+u.id+":"+mp.idx;
+                  return '<label class="part-row"><input type="checkbox" data-part="'+key+'"'
+                    + (state.selectedParts.has(key)?" checked":"")
+                    + ' aria-label="单独呈现分项 '+esc(mp.name)+'">'
+                    + '<span class="p-main"><span class="p-name">'+highlightName(mp.name,q)+'</span>'
+                    + '<br><span class="p-vals">'+partValsHTML(mp.y, u.y)+'</span></span></label>';
+                }).join("")
+              + '</div>';
+          }
+        }
+        return h;
       };
       groups.normal.sort(comparePhonetic).forEach(function(u){ html += rowHTML(u); });
       [["miss","跨年无记录"],["low","低用量"]].forEach(function(pair){
@@ -675,7 +815,8 @@ function renderList(){
           "每组内按音序排：中文按拼音、英文按字母，中英文混排统一（如知网 zhi、万方 wan 与 Wiley 同区）。\n有年份空缺的收进「跨年无记录」，三年最高一年点击 <100 的收进「低用量」（两类都符合只进前者），默认收起；整组全选/清空包含折叠区，搜索命中自动展开并高亮。");
     btn.hidden = true;
   }
-  $("asideSelCount").textContent = "（已选 "+state.selected.size+"）";
+  $("asideSelCount").textContent = "（已选 "+state.selected.size
+    + (state.selectedParts.size ? " · 分项 "+state.selectedParts.size : "")+"）";
   // bind button state
   var unboundSel = UNITS.filter(function(u){
     return state.selected.has(u.id) && !boundBindingOf(u.id);
@@ -712,13 +853,21 @@ function renderBindings(){
       + '<button class="btn small danger" data-del-binding="'+b.id+'">删除绑定</button></div>'
       + '<div class="b-meta">'+members.length+' 个成员（已勾选 '+selMembers.length+' 个计入）· 三年合计 '
       + y.join(" / ") + '</div>'
-      + '<details><summary>成员清单 · 增删成员</summary>'
+      + '<details'+(members.some(function(u){
+          return state.selectedParts.has("b:"+b.id+":"+u.id);
+        }) ? " open" : "")+'><summary>分项 · 成员清单与增删成员</summary>'
+      + '<div class="b-meta">各成员三年值与占绑定总值比例；勾选「单独呈现」可与绑定总值并列比较，汇总不重复计入。成员是否计入绑定总值由左侧列表勾选决定。</div>'
       + members.map(function(u){
           var ml = missLabel(u);
+          var key = "b:"+b.id+":"+u.id;
           return '<div class="member-row"><span>'+esc(u.name)
             + (ml?' <span class="badge miss">⚠ '+ml+'</span>':"")
+            + (state.selected.has(u.id)?"":' <span class="badge miss">未勾选计入</span>')
             + '<br><span style="color:var(--muted)">'+esc(u.cat)+' · '
-            + u.y.map(function(v){return v==null?"—":fmt(v);}).join(" / ")+'</span></span>'
+            + partValsHTML(u.y, bindingTotalY(b))+'</span>'
+            + '<br><label class="solo-check"><input type="checkbox" data-solo-part="'+key+'"'
+            + (state.selectedParts.has(key)?" checked":"")
+            + ' aria-label="单独呈现成员 '+esc(u.name)+'">单独呈现</label></span>'
             + '<button class="btn small" data-remove-member="'+b.id+':'+u.id+'">移出</button></div>';
         }).join("")
       + '<div class="add-member"><select data-add-select="'+b.id+'" aria-label="选择要加入的数据库">'+opts+'</select>'
@@ -730,7 +879,11 @@ function renderBindings(){
 /* ---------- summary / warning ---------- */
 function renderSummary(){
   var eff = effectiveUnits();
-  var agg = sumEntity("所选合计","",eff,"group",null);
+  var agg = aggregateEntity();
+  var allParts = selectedPartList();
+  var visParts = allParts.filter(function(d){ return d.visible; });
+  var dupParts = visParts.filter(function(d){ return !d.countedInAggregate; });
+  var hiddenParts = allParts.filter(function(d){ return !d.visible; });
   var missUnits = eff.filter(function(u){return !isComplete(u);});
   var mergedVarUnits = eff.filter(mergedVaries);
   // warning bar
@@ -753,6 +906,19 @@ function renderSummary(){
           + mergedVarUnits.map(function(u){return u.name.replace(/（合并.*$/,"")+"（"+u.present.join("→")+"）";}).join("、")
           + "，其增幅含子入口进出影响。"));
   }
+  if(dupParts.length){
+    warns.push("<span>⚠ <b>分项与合并总值并列呈现</b>（"+dupParts.length+" 个分项）</span> "
+      + infoIcon("分项不重复计数",
+          "已单独呈现的分项："+dupParts.map(function(d){return d.name+"（属"+d.groupLabel+"）";}).join("、")
+          +"。其所属合并组/绑定组也已选，分项已含于合并总值：图表与明细中并列呈现以便单独查看，汇总合计与「占所选」分母不重复计入分项。"));
+  }
+  if(hiddenParts.length){
+    warns.push("<span>已剔除 "+hiddenParts.length+" 个有年份空缺的分项</span> "
+      + infoIcon("仅看三年均有记录（分项）",
+          "「仅看三年均有记录」已剔除 "+hiddenParts.length+" 个有年份空缺的单独呈现分项（"
+          + hiddenParts.map(function(d){return d.name;}).join("、")
+          +"），汇总、图表与明细均不含它们；勾选状态保留。"));
+  }
   $("warnBar").innerHTML = warns.length
     ? '<div class="warn-bar">'+warns.join("")+'</div>' : "";
   var wc = $("warnCompleteBtn");
@@ -767,6 +933,7 @@ function renderSummary(){
   cards += '<div class="card"><div class="c-year">所选单位</div>'
     + '<div class="c-val num">'+eff.length+'<span style="font-size:15px;color:var(--muted)"> 个</span></div>'
     + '<div class="c-share">'+(bindCount? "含 "+bindCount+" 个绑定单位 · ":"")
+    + (visParts.length? "分项单独呈现 "+visParts.length+" 个 · ":"")
     + (missUnits.length? missUnits.length+" 个有年份空缺" : "三年均有记录")+'</div>'
     + '<div class="c-growth">2026 较 2024：'+(eff.length?growthHTML(agg,0,2):"—")+'</div></div>';
   YEARS.forEach(function(yr,i){
@@ -789,11 +956,18 @@ function chartSeries(){
       return (b.y[2]==null?-1:b.y[2])-(a.y[2]==null?-1:a.y[2]);
     });
     var top = sorted.slice(0,12), rest = sorted.slice(12);
+    // 已含于合并/绑定总值的分项不进「其余合计」，避免与合并总值重复计数
+    var restForSum = rest.filter(function(e){
+      return !(e.kind==="part" && !e.part.countedInAggregate);
+    });
     var restUnits = [];
-    rest.forEach(function(e){ restUnits = restUnits.concat(e.units); });
-    var restEnt = sumEntity("其余 "+rest.length+" 个单位合计","",restUnits,"rest","#94a3b8");
-    ents = top.concat([restEnt]);
-    note = "逐个呈现时图表显示 2026 年前 12 个单位，其余 "+rest.length+" 个合并为「其余合计」（明细表仍逐个列出）。";
+    restForSum.forEach(function(e){ restUnits = restUnits.concat(e.units); });
+    var restEnt = sumEntity("其余 "+restForSum.length+" 个单位合计","",restUnits,"rest","#94a3b8");
+    ents = top.concat(restForSum.length ? [restEnt] : []);
+    note = "逐个呈现时图表显示 2026 年前 12 个单位，其余 "+restForSum.length+" 个合并为「其余合计」（明细表仍逐个列出）"
+      + (rest.length>restForSum.length
+          ? "；另有 "+(rest.length-restForSum.length)+" 个分项已含于合并总值，不重复计入其余合计" : "")
+      + "。";
   }
   ents.forEach(function(e,i){
     if(!e.color) e.color = SERIES_COLORS[i % SERIES_COLORS.length];
@@ -835,7 +1009,12 @@ function chartTipBody(e,i){
     lines.push("同比：" + (g.na ? "不可比（数据空缺）"
       : (g.val>0 ? "+" : "") + (g.val*100).toFixed(1) + "%" + (g.note ? " " + g.note : "")));
   }
-  if(e.miss[i]) lines.push("⚠ 含空缺：此值为有记录单位之和");
+  if(e.kind==="part"){
+    var sh = partShare(e.y[i], e.part.groupY && e.part.groupY[i]);
+    lines.push("分项 · 属"+e.partOf+(sh==null?"":"，占该组该年 "+pct(sh, sh<0.01?2:1))
+      + (e.part.countedInAggregate ? "" : "\n已含于合并总值，汇总不重复计入"));
+  }
+  if(e.miss[i] && e.kind!=="part") lines.push("⚠ 含空缺：此值为有记录单位之和");
   return lines.join("\n");
 }
 function chartTipAttrs(e,i){
@@ -984,7 +1163,7 @@ function renderChart(){
   legend.innerHTML = series.map(function(s){
     var e=s.e;
     return '<span class="li"><span class="dot" style="background:'+e.color+'"></span>'
-      + esc(e.label)
+      + esc(e.label)+(e.kind==="part" ? '（'+esc(e.partOf)+'分项）' : "")
       + (e.anyMiss?' '+warnIcon("含空缺","该集合有单位在某年无记录（数据空缺、不是 0），图表在空缺处断点，汇总为有记录单位之和。"):"")
       + ' <span class="lv num">2026：'+(e.y[2]==null?"—（无记录）":fmt(e.y[2]))+'</span></span>';
   }).join("");
@@ -1006,9 +1185,8 @@ var currentRows = [];
 function renderTable(){
   var ents = entitiesForView();
   ents.forEach(function(e,i){ if(!e.color) e.color=SERIES_COLORS[i%SERIES_COLORS.length]; });
-  var eff = effectiveUnits();
-  var selTotal2026 = eff.reduce(function(s,u){return s+(u.y[2]||0);},0);
-  var titles = {compare:"对比组明细", db:"所选数据库明细（绑定单位为一行）", cat:"按类别汇总明细"};
+  var selTotal2026 = aggregateEntity().y[2] || 0;
+  var titles = {compare:"对比组明细", db:"所选数据库明细（合并/绑定组可展开分项）", cat:"按类别汇总明细"};
   $("tableTitle").textContent = titles[state.view] + "（"+ents.length+" 行）";
   if(!ents.length){
     $("tableBox").innerHTML = '<div class="empty">尚未选择任何数据库。</div>';
@@ -1035,19 +1213,67 @@ function renderTable(){
     + th("2026 占所选","shareSel")
     + th("2026 同比","g26") + th("2026 较 2024","g24")
     + '</tr></thead><tbody>';
+  function partSubRows(items, groupY, groupLabel, dup){
+    return items.map(function(it){
+      var pe = sumEntity(it.name,"",[{name:it.name,cat:"",y:it.y,merged:false,
+        present:it.y.map(function(v){return v==null?0:1;})}],"part",null);
+      var sel = state.selectedParts.has(it.key);
+      function yc(i){
+        if(it.y[i]==null) return '<span class="miss-cell">—（无记录）</span>';
+        var sh = partShare(it.y[i], groupY && groupY[i]);
+        return '<span class="num">'+fmt(it.y[i])+'</span>'
+          + (sh==null?"":' <span class="part-share">占组 '+pct(sh, sh<0.01?2:1)+'</span>');
+      }
+      return '<tr class="part-sub">'
+        + '<td data-label="名称"><label class="solo-check"><input type="checkbox" data-part-check="'+it.key+'"'
+        + (sel?" checked":"")+' aria-label="单独呈现分项 '+esc(it.name)+'"></label> '
+        + '<span class="t-name">↳ '+esc(it.name)+'</span>'
+        + '<span class="badge part">分项</span>'
+        + (sel?'<span class="badge part">已单独呈现</span>':"")+'</td>'
+        + '<td data-label="类别"><span class="t-cat">'+esc(groupLabel)+' 分项</span></td>'
+        + '<td data-label="2024">'+yc(0)+'</td>'
+        + '<td data-label="2025">'+yc(1)+'</td>'
+        + '<td data-label="2026">'+yc(2)+'</td>'
+        + '<td data-label="2026占比(全部)" class="num">'+(it.y[2]==null?'<span class="miss-cell">—</span>':pct(it.y[2]/TOTALS[2],2))+'</td>'
+        + '<td data-label="2026占所选" class="num">'+(it.y[2]==null||!selTotal2026?'<span class="miss-cell">—</span>'
+            :pct(it.y[2]/selTotal2026)+(dup?'<br><span class="part-share">含于合并总值</span>':""))+'</td>'
+        + '<td data-label="2026同比">'+growthHTML(pe,1,2)+'</td>'
+        + '<td data-label="2026较2024">'+growthHTML(pe,0,2)+'</td>'
+        + '</tr>';
+    }).join("");
+  }
   ents.forEach(function(e){
-    var nameExtra = "";
+    var nameExtra = "", subRows = "";
     if(e.kind==="binding"){
+      var bKey = "b"+e.binding.id;
+      var bOpen = state.expandedTableParts.has(bKey);
       nameExtra = '<span class="badge bind">绑定单位</span>'
-        + '<details><summary>成员 '+e.units.length+' 个</summary>'
-        + e.units.map(function(u){
-            var ml=missLabel(u);
-            return esc(u.name)+(ml?'（⚠ '+ml+'）':"")
-              +"："+u.y.map(function(v){return v==null?"—":fmt(v);}).join(" / ");
-          }).join("<br>")
-        + '</details>';
+        + '<button type="button" class="btn small parts-btn" data-table-parts="'+bKey+'"'
+        + ' aria-expanded="'+bOpen+'">分项（'+e.binding.members.length+' 个成员） '+(bOpen?"▾":"▸")+'</button>';
+      if(bOpen){
+        var bItems = e.binding.members.map(function(id){ return UNITS[id]; })
+          .filter(Boolean)
+          .sort(function(a,b2){ return (b2.y[2]==null?-1:b2.y[2])-(a.y[2]==null?-1:a.y[2]); })
+          .map(function(u){ return {name:u.name, y:u.y, key:"b:"+e.binding.id+":"+u.id}; });
+        subRows = partSubRows(bItems, bindingTotalY(e.binding), e.binding.name, true);
+      }
     } else if(e.kind==="unit"){
       nameExtra = unitBadges(e.unit);
+      if(e.unit.merged && e.unit.memberData && e.unit.memberData.length){
+        var uKey = "u"+e.unit.id;
+        var uOpen = state.expandedTableParts.has(uKey);
+        nameExtra += '<button type="button" class="btn small parts-btn" data-table-parts="'+uKey+'"'
+          + ' aria-expanded="'+uOpen+'">分项（'+e.unit.memberData.length+' 个子入口） '+(uOpen?"▾":"▸")+'</button>';
+        if(uOpen){
+          var uItems = memberParts(e.unit).map(function(mp){
+            return {name:mp.name, y:mp.y, key:"m:"+e.unit.id+":"+mp.idx};
+          });
+          subRows = partSubRows(uItems, e.unit.y, groupShortName(e.unit), true);
+        }
+      }
+    } else if(e.kind==="part"){
+      nameExtra = '<span class="badge part">分项 · 属'+esc(e.partOf)+'</span>'
+        + (e.part.countedInAggregate ? "" : '<span class="badge part">含于合并总值</span>');
     }
     html += '<tr>'
       + '<td data-label="名称"><span class="t-name"><span style="color:'+e.color+'">■</span> '+esc(e.label)+'</span>'+nameExtra+'</td>'
@@ -1056,10 +1282,12 @@ function renderTable(){
       + '<td data-label="2025">'+yearCell(e,1)+'</td>'
       + '<td data-label="2026">'+yearCell(e,2)+'</td>'
       + '<td data-label="2026占比(全部)" class="num">'+(e.y[2]==null?'<span class="miss-cell">—</span>':pct(e.y[2]/TOTALS[2],2))+'</td>'
-      + '<td data-label="2026占所选" class="num">'+(e.y[2]==null||!selTotal2026?'<span class="miss-cell">—</span>':pct(e.y[2]/selTotal2026))+'</td>'
+      + '<td data-label="2026占所选" class="num">'+(e.y[2]==null||!selTotal2026?'<span class="miss-cell">—</span>'
+          :pct(e.y[2]/selTotal2026)
+           +((e.kind==="part"&&!e.part.countedInAggregate)?'<br><span class="part-share">含于合并总值</span>':""))+'</td>'
       + '<td data-label="2026同比">'+growthHTML(e,1,2)+'</td>'
       + '<td data-label="2026较2024">'+growthHTML(e,0,2)+'</td>'
-      + '</tr>';
+      + '</tr>' + subRows;
   });
   html += '</tbody></table>';
   $("tableBox").innerHTML = html;
@@ -1081,6 +1309,7 @@ function manualSelectionChange(){
 }
 function applyPreset(name){
   state.preset = name;
+  state.selectedParts.clear();
   document.querySelectorAll("#presets .btn").forEach(function(b){
     b.classList.toggle("active", b.dataset.preset===name);
   });
@@ -1129,15 +1358,22 @@ $("selectFiltered").addEventListener("click",function(ev){
   manualSelectionChange(); renderAll();
 });
 $("clearSel").addEventListener("click",function(){
-  state.selected.clear(); manualSelectionChange(); renderAll();
+  state.selected.clear(); state.selectedParts.clear();
+  manualSelectionChange(); renderAll();
 });
 $("asideToggle").addEventListener("click",function(){
   var a=$("aside"), open=a.classList.toggle("open");
   $("asideToggle").setAttribute("aria-expanded", open?"true":"false");
 });
+function togglePart(key, on){
+  if(on) state.selectedParts.add(key); else state.selectedParts.delete(key);
+  manualSelectionChange(); renderAll();
+}
 $("catList").addEventListener("change",function(ev){
   var t=ev.target;
-  if(t.dataset.unit!=null){
+  if(t.dataset.part!=null){
+    togglePart(t.dataset.part, t.checked);
+  } else if(t.dataset.unit!=null){
     var id=+t.dataset.unit;
     if(t.checked) state.selected.add(id); else state.selected.delete(id);
     manualSelectionChange(); renderAll();
@@ -1150,6 +1386,13 @@ $("catList").addEventListener("change",function(ev){
   }
 });
 $("catList").addEventListener("click",function(ev){
+  var pt = ev.target.closest("[data-parts-toggle]");
+  if(pt){
+    var pid = +pt.dataset.partsToggle;
+    if(state.expandedParts.has(pid)) state.expandedParts.delete(pid);
+    else state.expandedParts.add(pid);
+    renderList(); return;
+  }
   var ft = ev.target.closest("[data-fold-toggle]");
   if(ft){
     var fk = ft.dataset.foldToggle;
@@ -1213,6 +1456,10 @@ $("bindingList").addEventListener("click",function(ev){
   if(del){
     var id=+del.dataset.delBinding;
     state.bindings = state.bindings.filter(function(b){return b.id!==id;});
+    state.selectedParts.forEach(function(k){
+      if(k.indexOf("b:"+id+":")===0) state.selectedParts.delete(k);
+    });
+    state.expandedTableParts.delete("b"+id);
     renderAll(); return;
   }
   var rm = ev.target.closest("[data-remove-member]");
@@ -1221,8 +1468,14 @@ $("bindingList").addEventListener("click",function(ev){
     var b=state.bindings.filter(function(x){return x.id===+parts[0];})[0];
     if(b){
       b.members = b.members.filter(function(m){return m!==+parts[1];});
-      if(b.members.length<2)
+      state.selectedParts.delete("b:"+b.id+":"+parts[1]);
+      if(b.members.length<2){
         state.bindings = state.bindings.filter(function(x){return x.id!==b.id;});
+        state.selectedParts.forEach(function(k){
+          if(k.indexOf("b:"+b.id+":")===0) state.selectedParts.delete(k);
+        });
+        state.expandedTableParts.delete("b"+b.id);
+      }
     }
     renderAll(); return;
   }
@@ -1240,6 +1493,8 @@ $("bindingList").addEventListener("click",function(ev){
   }
 });
 $("bindingList").addEventListener("change",function(ev){
+  var solo = ev.target.closest("[data-solo-part]");
+  if(solo){ togglePart(solo.dataset.soloPart, solo.checked); return; }
   var rn = ev.target.closest("[data-rename]");
   if(rn){
     var b=state.bindings.filter(function(x){return x.id===+rn.dataset.rename;})[0];
@@ -1263,11 +1518,22 @@ $("scaleSeg").addEventListener("click",function(ev){
 
 /* sorting + export */
 $("tableBox").addEventListener("click",function(ev){
+  var tp=ev.target.closest("[data-table-parts]");
+  if(tp){
+    var k=tp.dataset.tableParts;
+    if(state.expandedTableParts.has(k)) state.expandedTableParts.delete(k);
+    else state.expandedTableParts.add(k);
+    renderTable(); return;
+  }
   var th=ev.target.closest("[data-sort]"); if(!th) return;
   var k=th.dataset.sort;
   if(state.sortKey===k) state.sortDir*=-1;
   else { state.sortKey=k; state.sortDir = (k==="name")?1:-1; }
   renderTable();
+});
+$("tableBox").addEventListener("change",function(ev){
+  var pc=ev.target.closest("[data-part-check]");
+  if(pc) togglePart(pc.dataset.partCheck, pc.checked);
 });
 $("sortSelect").addEventListener("change",function(ev){
   state.sortKey=ev.target.value;
@@ -1278,8 +1544,7 @@ $("sortDirBtn").addEventListener("click",function(){
   state.sortDir*=-1; renderTable();
 });
 $("exportCsv").addEventListener("click",function(){
-  var eff=effectiveUnits();
-  var selTotal2026=eff.reduce(function(s,u){return s+(u.y[2]||0);},0);
+  var selTotal2026=aggregateEntity().y[2]||0;
   function gtext(e,from,to){
     var g=growth(e,from,to);
     if(g.na) return "不可比（数据空缺）";
@@ -1295,7 +1560,31 @@ $("exportCsv").addEventListener("click",function(){
       (e.y[2]==null||!selTotal2026)?"—":(e.y[2]/selTotal2026*100).toFixed(1)+"%",
       gtext(e,1,2),gtext(e,0,2),
       e.kind==="binding" ? e.units.map(function(u){return u.name;}).join("；")
-        : (e.kind==="unit" ? missLabel(e.unit) : "")]);
+        : (e.kind==="part" ? ("分项 · 属"+e.partOf
+            +(e.part.countedInAggregate?"":"；已含于合并总值，汇总不重复计入"))
+        : (e.kind==="unit" ? missLabel(e.unit) : ""))]);
+    // 明细表中已展开的分项行一并导出，标注占组比例
+    var subItems=null, subGroupY=null, subLabel="";
+    if(e.kind==="unit" && e.unit.merged && state.expandedTableParts.has("u"+e.unit.id)){
+      subItems=memberParts(e.unit); subGroupY=e.unit.y; subLabel=groupShortName(e.unit);
+    } else if(e.kind==="binding" && state.expandedTableParts.has("b"+e.binding.id)){
+      subItems=e.binding.members.map(function(id){return UNITS[id];}).filter(Boolean)
+        .map(function(u){return {name:u.name,y:u.y};});
+      subGroupY=bindingTotalY(e.binding); subLabel=e.binding.name;
+    }
+    if(subItems) subItems.forEach(function(it){
+      var pe=sumEntity(it.name,"",[{name:it.name,cat:"",y:it.y,merged:false,
+        present:it.y.map(function(v){return v==null?0:1;})}],"part",null);
+      var sh=partShare(it.y[2], subGroupY && subGroupY[2]);
+      rows.push(["↳ "+it.name, subLabel+" 分项",
+        it.y[0]==null?"—（无记录）":it.y[0],
+        it.y[1]==null?"—（无记录）":it.y[1],
+        it.y[2]==null?"—（无记录）":it.y[2],
+        it.y[2]==null?"—":(it.y[2]/TOTALS[2]*100).toFixed(2)+"%",
+        (it.y[2]==null||!selTotal2026)?"—":(it.y[2]/selTotal2026*100).toFixed(1)+"%",
+        gtext(pe,1,2),gtext(pe,0,2),
+        "分项（占组2026 "+(sh==null?"—":(sh*100).toFixed(1)+"%")+"；已含于合并总值，汇总不重复计入）"]);
+    });
   });
   var csv="﻿"+rows.map(function(r){
     return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"';}).join(",");
@@ -1612,9 +1901,24 @@ function applyUpload(){
       units.forEach(function(u){
         if(u.merged){
           var sum = null, count = 0;
+          if(!u.memberData) u.memberData = (u.members||[]).map(function(m,mi){
+            return {name:m, y:[null,null,null],
+                    assetId:(u.memberIds && u.memberIds[mi])||null};
+          });
           (u.members||[]).forEach(function(m,mi){
             var r = findRow(u.memberIds && u.memberIds[mi], m);
-            if(r){ sum = (sum||0)+r.value; count++; u.memberIds[mi] = r.id; }
+            if(!u.memberData[mi]) u.memberData[mi] =
+              {name:m, y:[null,null,null], assetId:null};
+            if(r){
+              sum = (sum||0)+r.value; count++;
+              u.memberIds[mi] = r.id;
+              u.members[mi] = r.name;
+              u.memberData[mi].name = r.name;
+              u.memberData[mi].assetId = r.id;
+              u.memberData[mi].y[yi] = r.value;
+            } else {
+              u.memberData[mi].y[yi] = null;
+            }
           });
           u.y[yi] = count ? sum : null;
           u.present[yi] = count;
@@ -1639,6 +1943,10 @@ function applyUpload(){
           });
           if(gu){
             gu.members.push(r.name); gu.memberIds.push(r.id);
+            if(!gu.memberData) gu.memberData = [];
+            var nmd = {name:r.name, y:[null,null,null], assetId:r.id};
+            nmd.y[yi] = r.value;
+            gu.memberData.push(nmd);
             gu.y[yi] = (gu.y[yi]||0) + r.value;
             gu.present[yi] = (gu.present[yi]||0) + 1;
             stats.newMembers++;
@@ -1683,7 +1991,7 @@ function applyUpload(){
       + '<div class="up-meta">匹配已有资产 '+stats.matchedRows+' 行；新增单位 '+stats.newUnits
       + ' 个（其中待归类 '+stats.pending+' 个，已标「新增/待归类」）；新增合并组成员 '+stats.newMembers
       + ' 个；消失 '+stats.goneUnits+' 个单位（保留并标无记录）。当前共 '+UNITS.length
-      + ' 个单位，全部资产总量：'+totalsText()+'。全页总量、占比、图表、明细与折叠分组已重算。</div>'
+      + ' 个单位，全部资产总量：'+totalsText()+'。全页总量、占比、图表、明细、折叠分组与合并组分项已重算。</div>'
       + '<div class="up-actions"><button class="btn small" data-up-close>关闭提示</button></div>');
   } catch(e){
     fail("应用更新失败："+e.message+"。现有数据未改动。");
@@ -1743,6 +2051,16 @@ $("restoreData").addEventListener("click", function(){
     b.members = b.members.filter(function(id){ return id < UNITS.length; });
     return b;
   }).filter(function(b){ return b.members.length >= 2; });
+  state.selectedParts = new Set(Array.from(state.selectedParts).filter(function(k){
+    var p = k.split(":");
+    if(p[0]==="m"){
+      var u = UNITS[+p[1]];
+      return !!(u && u.memberData && u.memberData[+p[2]]);
+    }
+    return state.bindings.some(function(b){
+      return b.id===+p[1] && b.members.indexOf(+p[2])>=0;
+    });
+  }));
   hidePop();
   renderCaliber();
   renderAll();
