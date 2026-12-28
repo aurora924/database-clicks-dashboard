@@ -240,6 +240,7 @@ td summary{cursor:pointer;color:var(--bind);min-height:28px;display:flex;align-i
 .miss-cell{color:var(--warn-ink);font-weight:600;white-space:nowrap}
 .foot{color:var(--muted);font-size:12.8px;line-height:1.75}
 .foot b{color:var(--ink)}
+.page-foot{margin-top:18px;text-align:center;color:var(--muted);font-size:12.5px}
 @media (max-width:1020px){
   .layout{grid-template-columns:1fr}
   aside{position:static;max-height:none}
@@ -413,6 +414,7 @@ Emerald管理学期刊数据库与Emerald回溯期刊全文数据库已预先绑
       </section>
     </main>
   </div>
+  <footer class="page-foot">累计访问次数：<span class="num" id="visitCount">—</span>（本机统计）</footer>
 </div>
 
 <script>
@@ -2528,6 +2530,22 @@ $("restoreData").addEventListener("click", function(){
 createEmeraldBinding(false);
 renderCaliber();
 applyPreset("plat");
+</script>
+<script>
+(function(){
+  var el = document.getElementById("visitCount");
+  if(!el) return;
+  try {
+    var key = "database-clicks-dashboard:visit-count:v1";
+    var n = parseInt(window.localStorage.getItem(key), 10);
+    if(!isFinite(n) || n < 0) n = 0;
+    n += 1;
+    window.localStorage.setItem(key, String(n));
+    el.textContent = n.toLocaleString("zh-CN");
+  } catch(e) {
+    el.textContent = "—";
+  }
+})();
 </script>
 </body>
 </html>
