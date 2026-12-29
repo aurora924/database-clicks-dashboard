@@ -34,6 +34,14 @@ input,select{font:inherit;color:var(--ink)}
 .num{font-variant-numeric:tabular-nums}
 .wrap{max-width:1440px;margin:0 auto;padding:14px 16px 40px}
 .data-updated{text-align:right;color:var(--muted);font-size:12.5px;margin:0 2px 8px}
+.notify-btn{position:fixed;right:14px;z-index:60;display:inline-flex;align-items:center;gap:6px;
+  bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:999px;
+  box-shadow:0 2px 10px rgba(20,35,50,.16);padding:7px 13px;font-size:13px;min-height:36px}
+.notify-btn:hover{border-color:var(--accent)}
+.notify-btn svg{width:15px;height:15px;flex:none}
+.notify-btn.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+@media print{.notify-btn{display:none}}
 
 /* toolbar */
 .toolbar{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);
@@ -415,6 +423,10 @@ Emerald管理学期刊数据库与Emerald回溯期刊全文数据库已预先绑
     </main>
   </div>
   <footer class="page-foot">累计访问次数：<span class="num" id="visitCount">—</span>（本机统计）</footer>
+  <button class="notify-btn" id="notifyBtn" type="button" aria-pressed="false" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+    <span class="notify-label">开启更新提醒</span>
+  </button>
 </div>
 
 <script>
@@ -2544,6 +2556,154 @@ applyPreset("plat");
     el.textContent = n.toLocaleString("zh-CN");
   } catch(e) {
     el.textContent = "—";
+  }
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+  var btn = document.getElementById("notifyBtn");
+  if(!btn) return;
+  if(!("Notification" in window) || typeof Notification.requestPermission !== "function"
+     || typeof window.fetch !== "function"){
+    if(btn.parentNode) btn.parentNode.removeChild(btn);
+    return;
+  }
+  var ENABLED_KEY = "database-clicks-dashboard:notify-enabled:v1";
+  var VERSION_KEY = "database-clicks-dashboard:notify-version:v1";
+  var timer = null, checking = false;
+
+  function read(key){ try { return window.localStorage.getItem(key); } catch(e){ return null; } }
+  function store(key, val){ try { window.localStorage.setItem(key, val); } catch(e){} }
+  function remove(key){ try { window.localStorage.removeItem(key); } catch(e){} }
+  function isEnabled(){ return read(ENABLED_KEY) === "1"; }
+  function isOn(){ return isEnabled() && Notification.permission === "granted"; }
+
+  function setBtn(){
+    var label = btn.querySelector(".notify-label");
+    if(Notification.permission === "denied"){
+      label.textContent = "浏览器已拒绝通知";
+      btn.classList.remove("on");
+      btn.title = "请在浏览器站点设置中允许通知后，再点此开启更新提醒";
+    } else if(isOn()){
+      label.textContent = "更新提醒已开启";
+      btn.classList.add("on");
+      btn.title = "页面内容更新时将弹出浏览器通知，点击可关闭提醒";
+    } else {
+      label.textContent = "开启更新提醒";
+      btn.classList.remove("on");
+      btn.title = "开启后，页面内容更新时弹出浏览器通知";
+    }
+    btn.setAttribute("aria-pressed", isOn() ? "true" : "false");
+  }
+
+  function hashVersion(html){
+    var h = 0x811c9dc5;
+    for(var i = 0; i < html.length; i++){
+      h ^= html.charCodeAt(i);
+      h = (h * 0x01000193) >>> 0;
+    }
+    return html.length + ":" + h.toString(16);
+  }
+
+  function fetchVersion(){
+    var url;
+    try {
+      var u = new URL(window.location.href);
+      u.hash = "";
+      u.searchParams.set("_notify_check", String(Date.now()));
+      url = u.toString();
+    } catch(e){
+      var base = window.location.href.split("#")[0];
+      url = base + (base.indexOf("?") > -1 ? "&" : "?") + "_notify_check=" + Date.now();
+    }
+    return fetch(url, {cache: "no-store", credentials: "same-origin"})
+      .then(function(r){ if(!r.ok) throw new Error("http " + r.status); return r.text(); })
+      .then(function(html){
+        if(html.indexOf("数据库点击量互动仪表盘") === -1) throw new Error("unexpected content");
+        return hashVersion(html);
+      });
+  }
+
+  function notify(){
+    try {
+      var n = new Notification("数据库点击量互动仪表盘已更新", {
+        body: "页面内容有新版本，点击查看最新数据。",
+        tag: "database-clicks-dashboard-update"
+      });
+      n.onclick = function(){
+        try { window.focus(); } catch(e){}
+        n.close();
+        window.location.reload();
+      };
+    } catch(e){}
+  }
+
+  function check(recordOnly){
+    if(checking) return;
+    checking = true;
+    fetchVersion().then(function(v){
+      var stored = read(VERSION_KEY);
+      if(recordOnly || !stored){
+        store(VERSION_KEY, v);
+        checking = false;
+        return;
+      }
+      if(v === stored){ checking = false; return; }
+      return fetchVersion().then(function(v2){
+        checking = false;
+        if(v2 === v && v2 !== stored){
+          store(VERSION_KEY, v2);
+          if(Notification.permission === "granted") notify();
+        }
+      });
+    }).catch(function(){ checking = false; });
+  }
+
+  function startTimer(){
+    if(timer) return;
+    timer = setInterval(function(){ if(isOn()) check(false); }, 30 * 60 * 1000);
+  }
+  function stopTimer(){
+    if(timer){ clearInterval(timer); timer = null; }
+  }
+
+  function requestPermission(){
+    return new Promise(function(resolve){
+      try {
+        var p = Notification.requestPermission(function(res){ resolve(res); });
+        if(p && typeof p.then === "function"){
+          p.then(resolve).catch(function(){ resolve(Notification.permission); });
+        }
+      } catch(e){ resolve(Notification.permission); }
+    });
+  }
+
+  btn.addEventListener("click", function(){
+    if(isOn()){
+      remove(ENABLED_KEY);
+      remove(VERSION_KEY);
+      stopTimer();
+      setBtn();
+      return;
+    }
+    requestPermission().then(function(perm){
+      if(perm === "granted"){
+        store(ENABLED_KEY, "1");
+        setBtn();
+        check(true);
+        startTimer();
+      } else {
+        setBtn();
+      }
+    });
+  });
+
+  btn.hidden = false;
+  setBtn();
+  if(isOn()){
+    startTimer();
+    setTimeout(function(){ check(false); }, 1500);
   }
 })();
 </script>
